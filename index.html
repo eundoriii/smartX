@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartX — AI 에이전트 기반 자율 취약점 진단 플랫폼</title>
+<meta name="claude:search" content="SmartX 보안 진단 플랫폼 랜딩페이지 시안입니다. 어두운 보라색 히어로 영상, 사이버 위협 통계, AI 에이전트 협업 구조도, 산업별 적용 사례, FAQ와 도입 문의 폼으로 구성된 원페이지 웹사이트입니다.">
+<style>
+@font-face{font-family:"Pretendard Variable";src:url(fonts/PretendardVariable.woff2) format("woff2-variations");font-weight:45 920;font-display:swap}
+@font-face{font-family:"Wanted Sans Variable";src:url(fonts/WantedSansVariable-latin.woff2) format("woff2-variations");font-weight:400 950;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/JetBrainsMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  --purple:#5c3be7; --purple-2:#6d4aff; --lilac:#c5b7ff; --ink:#181a1b; --muted:#626870;
+  --wrap:1400px; --gutter:40px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:#000;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(var(--wrap),calc(100% - var(--gutter)*2));margin:0 auto;position:relative}
+.eyebrow{font-weight:800;font-size:22px;line-height:1.3;letter-spacing:-.44px}
+.h2{font-weight:700;font-size:46px;line-height:1.2;letter-spacing:-.92px}
+.lead{font-weight:500;font-size:22px;line-height:1.3;letter-spacing:-.44px}
+.center{text-align:center}
+
+/* Fixed-size illustrations scale down with the viewport (see script) */
+.fit{position:relative;width:100%}
+.fit > .fit-inner{position:absolute;left:0;top:0;transform-origin:0 0}
+
+/* ============ HEADER ============ */
+.header{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:40px}
+.header .left{display:flex;align-items:center;gap:40px}
+.header .logo{width:150px;height:53px}
+.header .left > a{flex:none}
+.header .left nav{display:flex;gap:30px;font-weight:600;font-size:18px;line-height:1.3;letter-spacing:-.36px;color:#fff}
+.header .left nav a{transition:color .2s}
+.header .left nav a:hover{color:var(--lilac)}
+.header .right{display:flex;align-items:center;gap:26px;color:#fff}
+.header .company{font-weight:700;font-size:14px;letter-spacing:-.28px}
+.lang{display:flex;gap:9px;font-weight:700;font-size:18px;letter-spacing:-.36px}
+.lang .on{color:var(--lilac)}
+.lang a{cursor:pointer}
+html[lang=en] .qcard .q{white-space:normal}
+html[lang=en] .stat .num span{margin-left:8px}
+html[lang=en] .proof .desc br{display:none}
+html[lang=en] .proof .desc{max-width:640px}
+.btn-pill{display:inline-flex;align-items:center;justify-content:center;padding:8px 22px;border-radius:100px;background:var(--purple);color:#fff;font-weight:700;font-size:14px;letter-spacing:-.28px;line-height:1.3;transition:filter .2s}
+.btn-pill:hover{filter:brightness(1.15)}
+
+/* ============ 1. HERO ============ */
+.hero{position:relative;min-height:56.25vw;overflow:hidden;background:#06030d;padding-bottom:120px} /* at least the 16:9 video height; taller only if the text needs it */
+.hero .bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;pointer-events:none}
+.hero .fade{position:absolute;left:0;right:0;bottom:0;height:295px;background:linear-gradient(180deg,rgba(6,3,13,0) 0%,rgba(6,3,13,.44) 16%,rgba(6,3,13,.91) 68%,#06030d 100%)}
+.hero .content{position:relative;z-index:2;width:min(1800px,calc(100% - var(--gutter)*2));margin:0 auto;padding-top:293px;display:flex;flex-direction:column;gap:50px}
+.hero h1{font-weight:700;font-size:60px;line-height:1.2;letter-spacing:-1.2px;color:#fff}
+.hero h1 .grad{background:linear-gradient(84.76deg,#886eff 1.34%,#8c38d8 36.6%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .text{display:flex;flex-direction:column;gap:30px}
+.hero .sub{display:flex;flex-direction:column;gap:10px}
+.hero .sub strong{font-weight:800;font-size:27px;color:#fff}
+.hero .sub p{font-weight:500;font-size:20px;line-height:1.5;letter-spacing:-.4px;color:rgba(255,255,255,.8)}
+.btn-demo{position:relative;display:inline-flex;align-items:center;width:269px;height:60px;padding:0 0 0 27px;background:url(images/btn-demo-bg.png) 0 0/100% 100% no-repeat;color:#fff;font-weight:700;font-size:19px;letter-spacing:-.38px;gap:10px;transition:filter .2s}
+.btn-demo:hover{filter:brightness(1.15)}
+.btn-demo img{width:34px;height:23px}
+
+/* demo video popup */
+.dm-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:40px;background:rgba(6,3,13,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.dm-backdrop.dm-open{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
+.dm-box{position:relative;width:min(1200px,100%);transform:translateY(16px) scale(.98);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.dm-open .dm-box{transform:none}
+.dm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:#fff}
+.dm-head h2{font-weight:700;font-size:20px;letter-spacing:-.4px}
+.dm-close{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.dm-close:hover{background:rgba(255,255,255,.24)}
+.dm-close:focus-visible,.dm-play:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+.dm-player{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#06030d;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dm-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dm-thumb{position:absolute;inset:0;background:#06030d url(images/hero-poster-v4.jpg) center/cover no-repeat}
+.dm-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,3,13,.15),rgba(6,3,13,.65))}
+.dm-play{position:absolute;left:50%;top:50%;z-index:1;width:96px;height:96px;margin:-48px 0 0 -48px;border:0;border-radius:50%;background:rgba(92,59,231,.9);box-shadow:0 0 0 12px rgba(92,59,231,.25);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.dm-play:hover{transform:scale(1.06)}
+.dm-play img{width:34px;height:33px;margin-left:5px}
+.dm-note{position:absolute;left:0;right:0;bottom:28px;z-index:1;text-align:center;color:rgba(255,255,255,.85);font-weight:500;font-size:16px;letter-spacing:-.32px}
+@media (max-width:640px){.dm-backdrop{padding:16px}.dm-play{width:72px;height:72px;margin:-36px 0 0 -36px}}
+
+/* ============ 2. THREAT ============ */
+.threat{position:relative;height:1157px;overflow:hidden;background:#080610}
+.threat .bg{position:absolute;left:0;right:0;top:2px;height:1156px;background:url(images/threat-bg.jpg) center top/cover no-repeat}
+.threat .shade{position:absolute;left:0;right:0;top:0;height:1014px;background:linear-gradient(180deg,#080610 3.05%,rgba(27,19,64,0) 57.89%)}
+.threat .glow{position:absolute;left:0;right:0;bottom:0;height:406px;background:url(images/s2-glow.png) center/100% 100% no-repeat}
+.threat .content{position:relative;display:flex;flex-direction:column;align-items:center;gap:60px}
+.threat .head{display:flex;flex-direction:column;align-items:center;gap:30px}
+.threat .vline{width:1px;height:165px;background:linear-gradient(180deg,rgba(127,100,255,0),#7f64ff)}
+.threat h2{font-weight:700;font-size:52px;line-height:1.3;letter-spacing:-1.04px;color:#fff;text-align:center}
+.threat h2 em{font-style:normal;color:#7f64ff}
+.stats{display:flex;justify-content:space-between;width:min(1182px,100%);gap:20px}
+.stat{width:360px;height:360px;border-radius:60px;background:rgba(255,255,255,.06);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.stat .label{font-weight:700;font-size:20px;line-height:1.2;color:var(--lilac)}
+.stat .num{display:flex;align-items:baseline;justify-content:center;gap:3px;color:#fff;line-height:1;margin-top:15px}
+.stat .num b{font-weight:600;font-size:74px;letter-spacing:-2.22px;display:inline-block;white-space:nowrap;text-align:right}
+.stat .num{white-space:nowrap}
+.stat .num span{font-weight:500;font-size:43.51px}
+.stat .src{font-size:14px;line-height:1.3;letter-spacing:-.28px;color:rgba(255,255,255,.3)}
+
+/* ============ 4. HOW IT WORKS ============ */
+.how{background:linear-gradient(180deg,#1b1340,#4631a6);padding-bottom:130px;min-height:1113px;display:flex;flex-direction:column;justify-content:center}
+.how .txt{display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center;margin-bottom:50px}
+.how .txt .eyebrow{color:var(--lilac)}
+.how .txt .h2{color:#fff;margin-bottom:1px}
+.how .txt .h2 span{font-weight:400}
+.how .txt .lead{color:#9ca2a8}
+.diagram{width:1400px;height:734px;position:relative;overflow:hidden}
+.diagram > img,.diagram .layer{position:absolute}
+.diagram .base{left:0;top:0;width:1400px;height:734px}
+.diagram .base-m{display:none}
+.pulse{width:109.4px;height:106.75px;opacity:0;animation:pulse 6s linear infinite}
+.pulse.p1{left:242.3px;top:177.25px;animation-delay:0s}
+.pulse.p2{left:535.3px;top:177.25px;animation-delay:1.5s}
+.pulse.p4{left:535.3px;top:460.9px;animation-delay:3s}
+.pulse.p3{left:242.3px;top:460.9px;animation-delay:4.5s}
+@keyframes pulse{0%{opacity:0;transform:scale(.96)}10%{opacity:.8;transform:scale(1.043)}23%{opacity:0;transform:scale(1.1)}24%{transform:scale(.96)}100%{opacity:0;transform:scale(.96)}}
+.ring{opacity:0;animation:ring 3s linear infinite}
+.ring.fill{left:155.5px;top:81.5px;width:575px;height:575px}
+.ring.line{left:155px;top:84px;width:576px;height:576px}
+@keyframes ring{0%{opacity:0;transform:scale(.28)}3.3%{opacity:.55;transform:scale(.36)}12%{opacity:.92;transform:scale(.54)}50%{opacity:.21;transform:scale(.87)}80%{opacity:.03}100%{opacity:0;transform:scale(1)}}
+.orbit{left:345px;top:72px;width:196px;height:594px;animation:spin 9s linear infinite}
+.diagram .hiw-dot{left:498px;top:386px;width:16px;height:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.callout{position:absolute;display:flex;gap:16px;align-items:flex-start;color:#fff}
+.callout .no{flex:none;width:50px;height:50px;border-radius:50%;background:var(--purple-2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:23px;line-height:1}
+.callout .body{display:flex;flex-direction:column;gap:12px}
+.callout h3{font-weight:700;font-size:28px;line-height:1}
+.callout p{font-weight:500;font-size:19px;line-height:1.3;letter-spacing:-.57px;opacity:.7}
+.callout.c1{left:850px;top:33px;width:368px}
+.callout.c2{left:922px;top:254px;width:383px}
+.callout.c3{left:850px;top:479px;width:520px}
+@media (prefers-reduced-motion:reduce){.pulse,.ring,.orbit{animation:none}.ring{opacity:0}}
+
+/* ============ 5. QUESTIONS + KEY FUNCTION ============ */
+.qa{position:relative;background:#fff url(images/light-bg.jpg) center top/cover no-repeat}
+.qa .part-q{padding-top:200px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.qa .part-q .eyebrow{font-weight:700;font-size:26px;line-height:1.6;letter-spacing:-.52px;color:var(--purple)}
+.qa .part-q .h2{line-height:1.3}
+.qcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%}
+.qcard{display:flex;flex-direction:column}
+.js-reveal .qcard{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0) * .22s)}
+.js-reveal .qcards.is-shown .qcard{opacity:1;transform:none}
+.qcard .q{height:141px;display:flex;align-items:center;gap:20px;padding:40px 35px;color:#fff;white-space:nowrap}
+.qcard:first-child .q{padding:40px 30px}
+.qcard .q b{font-weight:500;font-size:56px;line-height:1;letter-spacing:-1.12px}
+.qcard .q span{font-weight:700;font-size:24px;line-height:1.2;letter-spacing:-.48px}
+.qcard .a{flex:1;display:flex;flex-direction:column;align-items:center;gap:20px;padding:45px 0;background:linear-gradient(180deg,#fff,#e2dbff);text-align:center;min-height:337px}
+.qcard .a h3{font-weight:700;font-size:26px;line-height:1.2;letter-spacing:-.52px;color:#0b1424}
+.qcard .a p{font-weight:500;font-size:19px;line-height:1.3;letter-spacing:-.38px;color:#49494d;margin-top:15px}
+.qcard .a .qa-ill{width:min(300px,100%);flex:none}
+.qa-stage{width:300px;height:105px;overflow:hidden}
+.qa-stage img{position:absolute;display:block}
+.qa-stage .qa-base{left:0;top:0;width:300px;height:105px}
+.qa-dot{position:absolute;border-radius:50%;transform:translate(var(--qx),var(--qy))}
+.qcards.is-shown,html:not(.js-reveal) .qcards{--qplay:running}
+@media (prefers-reduced-motion:reduce){.qa-stage [class*="qm-"]{animation:none!important}.qa-stage .qa-dot{display:none}}
+@property --qx{syntax:'<length>';initial-value:0px;inherits:false}
+@property --qy{syntax:'<length>';initial-value:0px;inherits:false}
+@keyframes qk7056o{ 0%{opacity:0} 2%{opacity:0.556} 3.6%{opacity:1} 54%{opacity:1} 56%{opacity:0.667} 58%{opacity:0.333} 59.998%{opacity:0} 60%{opacity:0} 60.002%{opacity:0.001} 62%{opacity:0.556} 63.6%{opacity:1} 100%{opacity:1}}
+@keyframes qk7056x{ 0%{--qx:131.25px} 2%{--qx:134.021px} 4%{--qx:136.792px} 6%{--qx:139.563px} 8%{--qx:142.333px} 10%{--qx:145.104px} 12%{--qx:147.875px} 14%{--qx:150.646px} 16%{--qx:153.417px} 18%{--qx:156.188px} 20%{--qx:158.958px} 22%{--qx:161.729px} 24%{--qx:164.5px} 26%{--qx:167.271px} 28%{--qx:170.042px} 30%{--qx:172.813px} 32%{--qx:175.583px} 34%{--qx:178.354px} 36%{--qx:181.125px} 38%{--qx:183.896px} 40%{--qx:186.667px} 42%{--qx:189.438px} 44%{--qx:192.208px} 46%{--qx:194.979px} 48%{--qx:197.75px} 50%{--qx:200.521px} 52%{--qx:203.292px} 54%{--qx:206.063px} 56%{--qx:208.833px} 58%{--qx:211.604px} 59.998%{--qx:214.372px} 60%{--qx:214.375px} 60.002%{--qx:131.253px} 62%{--qx:134.021px} 64%{--qx:136.792px} 66%{--qx:139.563px} 68%{--qx:142.333px} 70%{--qx:145.104px} 72%{--qx:147.875px} 74%{--qx:150.646px} 76%{--qx:153.417px} 78%{--qx:156.188px} 80%{--qx:158.958px} 82%{--qx:161.729px} 84%{--qx:164.5px} 86%{--qx:167.271px} 88%{--qx:170.042px} 90%{--qx:172.813px} 92%{--qx:175.583px} 94%{--qx:178.354px} 96%{--qx:181.125px} 98%{--qx:183.896px} 100%{--qx:186.667px}}
+@keyframes qk7056y{ 0%{--qy:47.5px} 100%{--qy:47.5px}}
+.qm-7056{--qx:131.25px;--qy:47.5px;animation:qk7056o 5s linear infinite,qk7056x 5s linear infinite,qk7056y 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk7061o{ 0%{opacity:0.6} 2%{opacity:0.603} 4%{opacity:0.614} 6%{opacity:0.633} 8%{opacity:0.659} 10%{opacity:0.693} 12%{opacity:0.733} 14%{opacity:0.777} 16%{opacity:0.823} 18%{opacity:0.867} 20%{opacity:0.907} 22%{opacity:0.941} 24%{opacity:0.967} 26%{opacity:0.986} 28%{opacity:0.997} 30%{opacity:1} 32%{opacity:0.997} 34%{opacity:0.986} 36%{opacity:0.967} 38%{opacity:0.941} 40%{opacity:0.907} 42%{opacity:0.867} 44%{opacity:0.823} 46%{opacity:0.777} 48%{opacity:0.733} 50%{opacity:0.693} 52%{opacity:0.659} 54%{opacity:0.633} 56%{opacity:0.614} 58%{opacity:0.603} 59.998%{opacity:0.6} 60.002%{opacity:0.6} 62%{opacity:0.603} 64%{opacity:0.614} 66%{opacity:0.633} 68%{opacity:0.659} 70%{opacity:0.693} 72%{opacity:0.733} 74%{opacity:0.777} 76%{opacity:0.823} 78%{opacity:0.867} 80%{opacity:0.907} 82%{opacity:0.941} 84%{opacity:0.967} 86%{opacity:0.986} 88%{opacity:0.997} 90%{opacity:1} 92%{opacity:0.997} 94%{opacity:0.986} 96%{opacity:0.967} 98%{opacity:0.941} 100%{opacity:0.907}}
+.qm-7061{animation:qk7061o 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk968o{ 0%{opacity:0.6} 2%{opacity:0.603} 4%{opacity:0.614} 6%{opacity:0.633} 8%{opacity:0.659} 10%{opacity:0.693} 12%{opacity:0.733} 14%{opacity:0.777} 16%{opacity:0.823} 18%{opacity:0.867} 20%{opacity:0.907} 22%{opacity:0.941} 24%{opacity:0.967} 26%{opacity:0.986} 28%{opacity:0.997} 30%{opacity:1} 32%{opacity:0.997} 34%{opacity:0.986} 36%{opacity:0.967} 38%{opacity:0.941} 40%{opacity:0.907} 42%{opacity:0.867} 44%{opacity:0.823} 46%{opacity:0.777} 48%{opacity:0.733} 50%{opacity:0.693} 52%{opacity:0.659} 54%{opacity:0.633} 56%{opacity:0.614} 58%{opacity:0.603} 59.998%{opacity:0.6} 60.002%{opacity:0.6} 62%{opacity:0.603} 64%{opacity:0.614} 66%{opacity:0.633} 68%{opacity:0.659} 70%{opacity:0.693} 72%{opacity:0.733} 74%{opacity:0.777} 76%{opacity:0.823} 78%{opacity:0.867} 80%{opacity:0.907} 82%{opacity:0.941} 84%{opacity:0.967} 86%{opacity:0.986} 88%{opacity:0.997} 90%{opacity:1} 92%{opacity:0.997} 94%{opacity:0.986} 96%{opacity:0.967} 98%{opacity:0.941} 100%{opacity:0.907}}
+.qm-968{animation:qk968o 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk7109o{ 0%{opacity:0} 2%{opacity:0.232} 4%{opacity:0.768} 6%{opacity:1} 52.2%{opacity:1} 54%{opacity:0.89} 56%{opacity:0.522} 58%{opacity:0.136} 59.998%{opacity:0} 60.002%{opacity:0} 62%{opacity:0.232} 64%{opacity:0.768} 66%{opacity:1} 100%{opacity:1}}
+@keyframes qk7109x{ 0%{--qx:0px} 2%{--qx:0.113px} 4%{--qx:0.459px} 6%{--qx:1.048px} 8%{--qx:1.886px} 10%{--qx:2.982px} 12%{--qx:4.338px} 14%{--qx:5.956px} 16%{--qx:7.831px} 18%{--qx:9.955px} 20%{--qx:12.313px} 22%{--qx:14.882px} 24%{--qx:17.631px} 26%{--qx:20.525px} 28%{--qx:23.518px} 30%{--qx:26.563px} 32%{--qx:29.607px} 34%{--qx:32.6px} 36%{--qx:35.494px} 38%{--qx:38.243px} 40%{--qx:40.812px} 42%{--qx:43.17px} 44%{--qx:45.294px} 46%{--qx:47.169px} 48%{--qx:48.787px} 50%{--qx:50.143px} 52%{--qx:51.239px} 54%{--qx:52.077px} 56%{--qx:52.666px} 58%{--qx:53.012px} 59.998%{--qx:53.125px} 60%{--qx:53.125px} 60.002%{--qx:0px} 62%{--qx:0.113px} 64%{--qx:0.459px} 66%{--qx:1.048px} 68%{--qx:1.886px} 70%{--qx:2.982px} 72%{--qx:4.338px} 74%{--qx:5.956px} 76%{--qx:7.831px} 78%{--qx:9.955px} 80%{--qx:12.313px} 82%{--qx:14.882px} 84%{--qx:17.631px} 86%{--qx:20.525px} 88%{--qx:23.518px} 90%{--qx:26.563px} 92%{--qx:29.607px} 94%{--qx:32.6px} 96%{--qx:35.494px} 98%{--qx:38.243px} 100%{--qx:40.812px}}
+@keyframes qk7109y{ 0%{--qy:0px} 100%{--qy:0px}}
+.qm-7109{animation:qk7109o 5s linear infinite,qk7109x 5s linear infinite,qk7109y 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk7122o{ 0%{opacity:0} 2%{opacity:0.232} 4%{opacity:0.768} 6%{opacity:1} 52.2%{opacity:1} 54%{opacity:0.89} 56%{opacity:0.522} 58%{opacity:0.136} 59.998%{opacity:0} 60.002%{opacity:0} 62%{opacity:0.232} 64%{opacity:0.768} 66%{opacity:1} 100%{opacity:1}}
+@keyframes qk7122x{ 0%{--qx:0px} 2%{--qx:-0.113px} 4%{--qx:-0.459px} 6%{--qx:-1.048px} 8%{--qx:-1.886px} 10%{--qx:-2.982px} 12%{--qx:-4.338px} 14%{--qx:-5.956px} 16%{--qx:-7.831px} 18%{--qx:-9.955px} 20%{--qx:-12.313px} 22%{--qx:-14.882px} 24%{--qx:-17.631px} 26%{--qx:-20.525px} 28%{--qx:-23.518px} 30%{--qx:-26.562px} 32%{--qx:-29.607px} 34%{--qx:-32.6px} 36%{--qx:-35.494px} 38%{--qx:-38.243px} 40%{--qx:-40.812px} 42%{--qx:-43.17px} 44%{--qx:-45.294px} 46%{--qx:-47.169px} 48%{--qx:-48.787px} 50%{--qx:-50.143px} 52%{--qx:-51.239px} 54%{--qx:-52.077px} 56%{--qx:-52.666px} 58%{--qx:-53.012px} 59.998%{--qx:-53.125px} 60%{--qx:-53.125px} 60.002%{--qx:0px} 62%{--qx:-0.113px} 64%{--qx:-0.459px} 66%{--qx:-1.048px} 68%{--qx:-1.886px} 70%{--qx:-2.982px} 72%{--qx:-4.338px} 74%{--qx:-5.956px} 76%{--qx:-7.831px} 78%{--qx:-9.955px} 80%{--qx:-12.313px} 82%{--qx:-14.882px} 84%{--qx:-17.631px} 86%{--qx:-20.525px} 88%{--qx:-23.518px} 90%{--qx:-26.562px} 92%{--qx:-29.607px} 94%{--qx:-32.6px} 96%{--qx:-35.494px} 98%{--qx:-38.243px} 100%{--qx:-40.812px}}
+@keyframes qk7122y{ 0%{--qy:0px} 100%{--qy:0px}}
+.qm-7122{animation:qk7122o 5s linear infinite,qk7122x 5s linear infinite,qk7122y 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk7177o{ 0%{opacity:0.6} 2%{opacity:0.603} 4%{opacity:0.614} 6%{opacity:0.633} 8%{opacity:0.659} 10%{opacity:0.693} 12%{opacity:0.733} 14%{opacity:0.777} 16%{opacity:0.823} 18%{opacity:0.867} 20%{opacity:0.907} 22%{opacity:0.941} 24%{opacity:0.967} 26%{opacity:0.986} 28%{opacity:0.997} 30%{opacity:1} 32%{opacity:0.997} 34%{opacity:0.986} 36%{opacity:0.967} 38%{opacity:0.941} 40%{opacity:0.907} 42%{opacity:0.867} 44%{opacity:0.823} 46%{opacity:0.777} 48%{opacity:0.733} 50%{opacity:0.693} 52%{opacity:0.659} 54%{opacity:0.633} 56%{opacity:0.614} 58%{opacity:0.603} 59.998%{opacity:0.6} 60.002%{opacity:0.6} 62%{opacity:0.603} 64%{opacity:0.614} 66%{opacity:0.633} 68%{opacity:0.659} 70%{opacity:0.693} 72%{opacity:0.733} 74%{opacity:0.777} 76%{opacity:0.823} 78%{opacity:0.867} 80%{opacity:0.907} 82%{opacity:0.941} 84%{opacity:0.967} 86%{opacity:0.986} 88%{opacity:0.997} 90%{opacity:1} 92%{opacity:0.997} 94%{opacity:0.986} 96%{opacity:0.967} 98%{opacity:0.941} 100%{opacity:0.907}}
+.qm-7177{animation:qk7177o 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk7182o{ 0%{opacity:0.6} 2%{opacity:0.603} 4%{opacity:0.614} 6%{opacity:0.633} 8%{opacity:0.659} 10%{opacity:0.693} 12%{opacity:0.733} 14%{opacity:0.777} 16%{opacity:0.823} 18%{opacity:0.867} 20%{opacity:0.907} 22%{opacity:0.941} 24%{opacity:0.967} 26%{opacity:0.986} 28%{opacity:0.997} 30%{opacity:1} 32%{opacity:0.997} 34%{opacity:0.986} 36%{opacity:0.967} 38%{opacity:0.941} 40%{opacity:0.907} 42%{opacity:0.867} 44%{opacity:0.823} 46%{opacity:0.777} 48%{opacity:0.733} 50%{opacity:0.693} 52%{opacity:0.659} 54%{opacity:0.633} 56%{opacity:0.614} 58%{opacity:0.603} 59.998%{opacity:0.6} 60.002%{opacity:0.6} 62%{opacity:0.603} 64%{opacity:0.614} 66%{opacity:0.633} 68%{opacity:0.659} 70%{opacity:0.693} 72%{opacity:0.733} 74%{opacity:0.777} 76%{opacity:0.823} 78%{opacity:0.867} 80%{opacity:0.907} 82%{opacity:0.941} 84%{opacity:0.967} 86%{opacity:0.986} 88%{opacity:0.997} 90%{opacity:1} 92%{opacity:0.997} 94%{opacity:0.986} 96%{opacity:0.967} 98%{opacity:0.941} 100%{opacity:0.907}}
+.qm-7182{animation:qk7182o 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk7196o{ 0%{opacity:0} 2%{opacity:0.556} 3.6%{opacity:1} 54%{opacity:1} 56%{opacity:0.667} 58%{opacity:0.333} 59.998%{opacity:0} 60%{opacity:0} 60.002%{opacity:0.001} 62%{opacity:0.556} 63.6%{opacity:1} 100%{opacity:1}}
+@keyframes qk7196x{ 0%{--qx:46.25px} 2%{--qx:48.093px} 4%{--qx:49.937px} 6%{--qx:51.78px} 8%{--qx:53.624px} 10%{--qx:55.467px} 12%{--qx:57.31px} 14%{--qx:59.154px} 16%{--qx:60.997px} 16.274%{--qx:61.25px} 18%{--qx:62.353px} 20%{--qx:63.632px} 22%{--qx:64.911px} 24%{--qx:66.189px} 26%{--qx:67.468px} 28%{--qx:68.747px} 30%{--qx:70.025px} 32%{--qx:71.304px} 34%{--qx:72.583px} 36%{--qx:73.861px} 38%{--qx:75.14px} 40%{--qx:76.419px} 41.691%{--qx:77.5px} 42%{--qx:77.784px} 44%{--qx:79.628px} 46%{--qx:81.471px} 48%{--qx:83.315px} 50%{--qx:85.158px} 52%{--qx:87.001px} 54%{--qx:88.845px} 56%{--qx:90.688px} 58%{--qx:92.532px} 59.998%{--qx:94.373px} 60%{--qx:94.375px} 60.002%{--qx:46.252px} 62%{--qx:48.093px} 64%{--qx:49.937px} 66%{--qx:51.78px} 68%{--qx:53.624px} 70%{--qx:55.467px} 72%{--qx:57.31px} 74%{--qx:59.154px} 76%{--qx:60.997px} 76.274%{--qx:61.25px} 78%{--qx:62.353px} 80%{--qx:63.632px} 82%{--qx:64.911px} 84%{--qx:66.189px} 86%{--qx:67.468px} 88%{--qx:68.747px} 90%{--qx:70.025px} 92%{--qx:71.304px} 94%{--qx:72.583px} 96%{--qx:73.861px} 98%{--qx:75.14px} 100%{--qx:76.419px}}
+@keyframes qk7196y{ 0%{--qy:46.875px} 16.274%{--qy:46.875px} 18%{--qy:45.729px} 20%{--qy:44.401px} 22%{--qy:43.074px} 24%{--qy:41.746px} 26%{--qy:40.418px} 28%{--qy:39.09px} 30%{--qy:37.762px} 32%{--qy:36.434px} 34%{--qy:35.107px} 36%{--qy:33.779px} 38%{--qy:32.451px} 40%{--qy:31.123px} 41.691%{--qy:30px} 60%{--qy:30px} 60.002%{--qy:46.875px} 76.274%{--qy:46.875px} 78%{--qy:45.729px} 80%{--qy:44.401px} 82%{--qy:43.074px} 84%{--qy:41.746px} 86%{--qy:40.418px} 88%{--qy:39.09px} 90%{--qy:37.762px} 92%{--qy:36.434px} 94%{--qy:35.107px} 96%{--qy:33.779px} 98%{--qy:32.451px} 100%{--qy:31.123px}}
+.qm-7196{--qx:46.25px;--qy:46.875px;animation:qk7196o 5s linear infinite,qk7196x 5s linear infinite,qk7196y 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk7207o{ 0%{opacity:0} 7%{opacity:0} 8%{opacity:0.278} 10%{opacity:0.833} 10.6%{opacity:1} 61%{opacity:1} 62%{opacity:0.833} 64%{opacity:0.5} 66%{opacity:0.167} 66.998%{opacity:0} 67%{opacity:0} 67.002%{opacity:0.001} 68%{opacity:0.278} 70%{opacity:0.833} 70.6%{opacity:1} 100%{opacity:1}}
+@keyframes qk7207x{ 0%{--qx:46.25px} 7%{--qx:46.25px} 8%{--qx:47.187px} 10%{--qx:49.061px} 12%{--qx:50.935px} 14%{--qx:52.809px} 16%{--qx:54.683px} 18%{--qx:56.557px} 20%{--qx:58.431px} 22%{--qx:60.304px} 23.009%{--qx:61.25px} 24%{--qx:61.87px} 26%{--qx:63.121px} 28%{--qx:64.372px} 30%{--qx:65.623px} 32%{--qx:66.873px} 34%{--qx:68.124px} 36%{--qx:69.375px} 38%{--qx:70.626px} 40%{--qx:71.877px} 42%{--qx:73.128px} 44%{--qx:74.379px} 46%{--qx:75.63px} 48%{--qx:76.881px} 48.99%{--qx:77.5px} 50%{--qx:78.447px} 52%{--qx:80.321px} 54%{--qx:82.194px} 56%{--qx:84.068px} 58%{--qx:85.942px} 60%{--qx:87.816px} 62%{--qx:89.69px} 64%{--qx:91.564px} 66%{--qx:93.438px} 66.998%{--qx:94.373px} 67%{--qx:94.375px} 67.002%{--qx:46.252px} 68%{--qx:47.187px} 70%{--qx:49.061px} 72%{--qx:50.935px} 74%{--qx:52.809px} 76%{--qx:54.683px} 78%{--qx:56.557px} 80%{--qx:58.431px} 82%{--qx:60.304px} 83.009%{--qx:61.25px} 84%{--qx:61.87px} 86%{--qx:63.121px} 88%{--qx:64.372px} 90%{--qx:65.623px} 92%{--qx:66.873px} 94%{--qx:68.124px} 96%{--qx:69.375px} 98%{--qx:70.626px} 100%{--qx:71.877px}}
+@keyframes qk7207y{ 0%{--qy:46.875px} 23.009%{--qy:46.875px} 24%{--qy:47.566px} 26%{--qy:48.962px} 28%{--qy:50.357px} 30%{--qy:51.752px} 32%{--qy:53.147px} 34%{--qy:54.543px} 36%{--qy:55.938px} 38%{--qy:57.333px} 40%{--qy:58.728px} 42%{--qy:60.124px} 44%{--qy:61.519px} 46%{--qy:62.914px} 48%{--qy:64.31px} 48.99%{--qy:65px} 67%{--qy:65px} 67.002%{--qy:46.875px} 83.009%{--qy:46.875px} 84%{--qy:47.566px} 86%{--qy:48.962px} 88%{--qy:50.357px} 90%{--qy:51.752px} 92%{--qy:53.147px} 94%{--qy:54.543px} 96%{--qy:55.938px} 98%{--qy:57.333px} 100%{--qy:58.728px}}
+.qm-7207{--qx:46.25px;--qy:46.875px;animation:qk7207o 5s linear infinite,qk7207x 5s linear infinite,qk7207y 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk7216o{ 0%{opacity:0} 14%{opacity:0} 16%{opacity:0.556} 17.6%{opacity:1} 68%{opacity:1} 70%{opacity:0.667} 72%{opacity:0.333} 73.998%{opacity:0} 74%{opacity:0} 74.002%{opacity:0.001} 76%{opacity:0.556} 77.6%{opacity:1} 100%{opacity:1}}
+@keyframes qk7216x{ 0%{--qx:118.125px} 14%{--qx:118.125px} 16%{--qx:119.875px} 18%{--qx:121.625px} 20%{--qx:123.375px} 22%{--qx:125.125px} 24%{--qx:126.875px} 26%{--qx:128.625px} 28%{--qx:130.375px} 30%{--qx:132.125px} 32%{--qx:133.875px} 34%{--qx:135.625px} 36%{--qx:137.375px} 38%{--qx:139.125px} 40%{--qx:140.875px} 42%{--qx:142.625px} 44%{--qx:144.375px} 46%{--qx:146.125px} 48%{--qx:147.875px} 50%{--qx:149.625px} 52%{--qx:151.375px} 54%{--qx:153.125px} 56%{--qx:154.875px} 58%{--qx:156.625px} 60%{--qx:158.375px} 62%{--qx:160.125px} 64%{--qx:161.875px} 66%{--qx:163.625px} 68%{--qx:165.375px} 70%{--qx:167.125px} 72%{--qx:168.875px} 73.998%{--qx:170.623px} 74%{--qx:170.625px} 74.002%{--qx:118.127px} 76%{--qx:119.875px} 78%{--qx:121.625px} 80%{--qx:123.375px} 82%{--qx:125.125px} 84%{--qx:126.875px} 86%{--qx:128.625px} 88%{--qx:130.375px} 90%{--qx:132.125px} 92%{--qx:133.875px} 94%{--qx:135.625px} 96%{--qx:137.375px} 98%{--qx:139.125px} 100%{--qx:140.875px}}
+@keyframes qk7216y{ 0%{--qy:30px} 100%{--qy:30px}}
+.qm-7216{--qx:118.125px;--qy:30px;animation:qk7216o 5s linear infinite,qk7216x 5s linear infinite,qk7216y 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk7225o{ 0%{opacity:0} 20%{opacity:0} 22%{opacity:0.556} 23.6%{opacity:1} 74%{opacity:1} 76%{opacity:0.667} 78%{opacity:0.333} 79.998%{opacity:0} 80%{opacity:0} 80.002%{opacity:0.001} 82%{opacity:0.556} 83.6%{opacity:1} 100%{opacity:1}}
+@keyframes qk7225x{ 0%{--qx:118.125px} 20%{--qx:118.125px} 22%{--qx:119.875px} 24%{--qx:121.625px} 26%{--qx:123.375px} 28%{--qx:125.125px} 30%{--qx:126.875px} 32%{--qx:128.625px} 34%{--qx:130.375px} 36%{--qx:132.125px} 38%{--qx:133.875px} 40%{--qx:135.625px} 42%{--qx:137.375px} 44%{--qx:139.125px} 46%{--qx:140.875px} 48%{--qx:142.625px} 50%{--qx:144.375px} 52%{--qx:146.125px} 54%{--qx:147.875px} 56%{--qx:149.625px} 58%{--qx:151.375px} 60%{--qx:153.125px} 62%{--qx:154.875px} 64%{--qx:156.625px} 66%{--qx:158.375px} 68%{--qx:160.125px} 70%{--qx:161.875px} 72%{--qx:163.625px} 74%{--qx:165.375px} 76%{--qx:167.125px} 78%{--qx:168.875px} 79.998%{--qx:170.623px} 80%{--qx:170.625px} 80.002%{--qx:118.127px} 82%{--qx:119.875px} 84%{--qx:121.625px} 86%{--qx:123.375px} 88%{--qx:125.125px} 90%{--qx:126.875px} 92%{--qx:128.625px} 94%{--qx:130.375px} 96%{--qx:132.125px} 98%{--qx:133.875px} 100%{--qx:135.625px}}
+@keyframes qk7225y{ 0%{--qy:65px} 100%{--qy:65px}}
+.qm-7225{--qx:118.125px;--qy:65px;animation:qk7225o 5s linear infinite,qk7225x 5s linear infinite,qk7225y 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk7236o{ 0%{opacity:0} 28%{opacity:0} 30%{opacity:0.556} 31.6%{opacity:1} 82%{opacity:1} 84%{opacity:0.667} 86%{opacity:0.333} 87.998%{opacity:0} 88%{opacity:0} 88.002%{opacity:0.001} 90%{opacity:0.556} 91.6%{opacity:1} 100%{opacity:1}}
+@keyframes qk7236x{ 0%{--qx:206.25px} 28%{--qx:206.25px} 30%{--qx:207.941px} 32%{--qx:209.633px} 34%{--qx:211.324px} 36%{--qx:213.015px} 38%{--qx:214.707px} 38.347%{--qx:215px} 40%{--qx:215.989px} 42%{--qx:217.184px} 44%{--qx:218.38px} 46%{--qx:219.576px} 48%{--qx:220.772px} 50%{--qx:221.968px} 52%{--qx:223.164px} 54%{--qx:224.36px} 56%{--qx:225.556px} 58%{--qx:226.752px} 60%{--qx:227.948px} 62%{--qx:229.144px} 64%{--qx:230.34px} 66%{--qx:231.536px} 66.567%{--qx:231.875px} 68%{--qx:233.087px} 70%{--qx:234.778px} 72%{--qx:236.469px} 74%{--qx:238.161px} 76%{--qx:239.852px} 78%{--qx:241.543px} 80%{--qx:243.235px} 82%{--qx:244.926px} 84%{--qx:246.617px} 86%{--qx:248.309px} 87.998%{--qx:249.998px} 88%{--qx:250px} 88.002%{--qx:206.252px} 90%{--qx:207.941px} 92%{--qx:209.633px} 94%{--qx:211.324px} 96%{--qx:213.015px} 98%{--qx:214.707px} 98.347%{--qx:215px} 100%{--qx:215.989px}}
+@keyframes qk7236y{ 0%{--qy:30px} 38.347%{--qy:30px} 40%{--qy:30.989px} 42%{--qy:32.184px} 44%{--qy:33.38px} 46%{--qy:34.576px} 48%{--qy:35.772px} 50%{--qy:36.968px} 52%{--qy:38.164px} 54%{--qy:39.36px} 56%{--qy:40.556px} 58%{--qy:41.752px} 60%{--qy:42.948px} 62%{--qy:44.144px} 64%{--qy:45.34px} 66%{--qy:46.536px} 66.567%{--qy:46.875px} 88%{--qy:46.875px} 88.002%{--qy:30px} 98.347%{--qy:30px} 100%{--qy:30.989px}}
+.qm-7236{--qx:206.25px;--qy:30px;animation:qk7236o 5s linear infinite,qk7236x 5s linear infinite,qk7236y 5s linear infinite;animation-play-state:var(--qplay,paused)}
+@keyframes qk7247o{ 0%{opacity:0} 35%{opacity:0} 36%{opacity:0.278} 38%{opacity:0.833} 38.6%{opacity:1} 89%{opacity:1} 90%{opacity:0.833} 92%{opacity:0.5} 94%{opacity:0.167} 94.998%{opacity:0} 95%{opacity:0} 95.002%{opacity:0.001} 96%{opacity:0.278} 98%{opacity:0.833} 98.6%{opacity:1} 100%{opacity:1}}
+@keyframes qk7247x{ 0%{--qx:206.25px} 35%{--qx:206.25px} 36%{--qx:207.111px} 38%{--qx:208.832px} 40%{--qx:210.553px} 42%{--qx:212.275px} 44%{--qx:213.996px} 45.167%{--qx:215px} 46%{--qx:215.489px} 48%{--qx:216.662px} 50%{--qx:217.835px} 52%{--qx:219.008px} 54%{--qx:220.18px} 56%{--qx:221.353px} 58%{--qx:222.526px} 60%{--qx:223.699px} 62%{--qx:224.872px} 64%{--qx:226.045px} 66%{--qx:227.218px} 68%{--qx:228.391px} 70%{--qx:229.564px} 72%{--qx:230.737px} 73.941%{--qx:231.875px} 74%{--qx:231.926px} 76%{--qx:233.647px} 78%{--qx:235.369px} 80%{--qx:237.09px} 82%{--qx:238.811px} 84%{--qx:240.533px} 86%{--qx:242.254px} 88%{--qx:243.975px} 90%{--qx:245.697px} 92%{--qx:247.418px} 94%{--qx:249.139px} 94.998%{--qx:249.998px} 95%{--qx:250px} 95.002%{--qx:206.252px} 96%{--qx:207.111px} 98%{--qx:208.832px} 100%{--qx:210.553px}}
+@keyframes qk7247y{ 0%{--qy:65px} 45.167%{--qy:65px} 46%{--qy:64.475px} 48%{--qy:63.215px} 50%{--qy:61.955px} 52%{--qy:60.696px} 54%{--qy:59.436px} 56%{--qy:58.176px} 58%{--qy:56.916px} 60%{--qy:55.656px} 62%{--qy:54.396px} 64%{--qy:53.137px} 66%{--qy:51.877px} 68%{--qy:50.617px} 70%{--qy:49.357px} 72%{--qy:48.097px} 73.941%{--qy:46.875px} 95%{--qy:46.875px} 95.002%{--qy:65px} 100%{--qy:65px}}
+.qm-7247{--qx:206.25px;--qy:65px;animation:qk7247o 5s linear infinite,qk7247x 5s linear infinite,qk7247y 5s linear infinite;animation-play-state:var(--qplay,paused)}
+
+
+.qa .part-k{padding:200px 0;display:flex;flex-direction:column;gap:60px}
+.qa .part-k .txt{display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center}
+.qa .part-k .txt .eyebrow{color:var(--purple)}
+.qa .part-k .txt .lead{color:#49494d;margin-top:1px}
+.kf{display:flex;gap:70px;align-items:flex-start}
+.accordion{flex:1;min-width:0}
+.acc-item{border-bottom:1px solid #e1e1e1}
+.acc-item:first-child{border-top:1px solid #e1e1e1}
+.acc-head{width:100%;display:flex;align-items:center;justify-content:space-between;padding:30px 20px;background:none;border:0;cursor:pointer;text-align:left}
+.acc-head .t{display:flex;align-items:center;gap:0;white-space:nowrap}
+.acc-head .n{flex:none;width:55px;font-weight:600;font-size:24px;line-height:17px;color:var(--purple)}
+.acc-head .l{font-weight:700;font-size:24px;line-height:25px;color:#000}
+.acc-head img{width:20px;height:20px;transition:transform .25s}
+.acc-panel{display:none;padding:0 20px 50px 75px;flex-direction:column;gap:15px}
+.acc-item.open{background:#f5f4ff}
+.acc-item.open .acc-head{padding:50px 20px 22px}
+.acc-item.open .acc-head .n{font-size:27px}
+.acc-item.open .acc-head .l{line-height:29px}
+.acc-item.open .acc-head img{transform:rotate(180deg)}
+.acc-item.open .acc-panel{display:flex}
+.acc-panel p{font-weight:500;font-size:19px;line-height:27.19px;letter-spacing:-.57px}
+.acc-panel ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.acc-panel li{display:flex;align-items:center;gap:16px;font-weight:600;font-size:19px;line-height:24px}
+.acc-panel li img{width:20px;height:20px}
+
+.evidence{flex:none;width:604px;height:539px;border-radius:23.23px;overflow:hidden;position:relative;background:#372580 url(images/evidence-bg.jpg) 0 0/cover no-repeat}
+.ev-card{position:absolute;left:64px;top:59px;width:619.5px;height:600.2px;background:#0b1424;border:.968px solid #1c2a44;border-radius:15.49px;overflow:hidden;color:#fff}
+.ev-card > *{position:absolute;white-space:nowrap}
+.ev-card{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.ev-card.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+.ev-card.ev-flow{padding:31px 104px 0 31px;display:flex;flex-direction:column}
+.ev-card.ev-flow > *{position:static;white-space:normal}
+.ev-card.ev-flow .ev-box > *{position:static;white-space:normal}
+.ev-card.ev-flow .ev-title{margin-bottom:14px}
+.ev-card.ev-flow .ev-meta{position:static;margin-bottom:24px;gap:18px}
+.ev-card.ev-flow .ev-meta span{display:flex;align-items:center;gap:5.8px}
+.ev-card.ev-flow .ev-label{margin-bottom:10px}
+.ev-card.ev-flow .ev-box{position:static;width:auto;margin-bottom:22px;padding:14px 17.4px}
+.ev-box.list{padding:6px 17.4px!important}
+.ev-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;padding:9px 0;font-size:12.1px;line-height:15.5px;color:#d3dbe8}
+.ev-row + .ev-row{border-top:.968px solid #1c2a44}
+.ev-row .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.1px;color:#8fc2ff}
+.ev-row .sub{color:#8592a8;font-size:10.65px}
+.tag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10.2px;font-weight:600;line-height:14px;white-space:nowrap}
+.tag.crit{background:rgba(239,68,68,.16);color:#ff8a8a}.tag.high{background:rgba(249,115,22,.16);color:#ffad6b}
+.tag.mid{background:rgba(234,179,8,.16);color:#f5cf5a}.tag.ok{background:rgba(34,197,94,.16);color:#6ee29a}
+.tag.info{background:rgba(96,165,250,.16);color:#8fc2ff}.tag.na{background:rgba(148,163,184,.14);color:#a3b0c4}
+.ev-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ev-stats div{display:flex;flex-direction:column;gap:5px}
+.ev-stats b{font-weight:600;font-size:20px;line-height:1;color:#fff}
+.ev-bar{height:7px;border-radius:7px;background:#1c2a44;overflow:hidden;margin-top:12px}
+.ev-bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#6d4aff,#0da2f1);border-radius:7px}
+.ev-kv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}
+.ev-kv div{display:flex;flex-direction:column;gap:7px}
+.ev-title{left:30.97px;top:31.94px;font-weight:700;font-size:18.39px;line-height:22.26px}
+.ev-meta{top:68.33px;font-size:11.62px;line-height:14.52px;color:#93a0b6;display:flex;align-items:center;gap:5.8px}
+.ev-meta img{width:12.58px;height:12.58px}
+.ev-label{left:30.97px;font-weight:700;font-size:12.58px;line-height:15.49px;color:#d3dbe8}
+.ev-box{left:30.97px;width:555.6px;background:#0f1b30;border:.968px solid #1c2a44;border-radius:9.68px;overflow:hidden}
+.ev-box > *{position:absolute;white-space:nowrap}
+.ev-code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.13px;line-height:14.52px;color:#c9d3e3;left:17.42px}
+.ev-k{font-size:10.65px;line-height:13.55px;color:#8592a8}
+.ev-v{font-weight:600;font-size:12.58px;line-height:15.49px;color:#fff}
+
+/* ============ 11. AGENTS ============ */
+.agents{background:linear-gradient(180deg,#372580,#0b081a);padding:150px 0;color:#fff}
+.agents .txt{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;margin-bottom:50px}
+.agents .txt .eyebrow{color:var(--lilac);margin-bottom:-1px}
+.agents .txt .lead{opacity:.7}
+.flow{width:1361.5px;height:550px;position:relative}
+.flow > *{position:absolute}
+.flow .connectors{left:113.22px;top:66px;width:1067.66px;height:417.34px}
+/* pulses that travel along the connector lines, top to bottom */
+.flow .fl-svg{left:0;top:0;width:1361.5px;height:550px;overflow:visible;pointer-events:none}
+.fl-svg path{fill:none;stroke:#d8ceff;stroke-width:2.6;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 4px #8f7bff) drop-shadow(0 0 9px rgba(127,100,255,.8))}
+@media (prefers-reduced-motion:reduce){.fl-svg{display:none}}
+.node{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#25175e;border:.7px solid #4f3c98;border-radius:8px;text-align:center}
+.node b{font-weight:600;font-size:19.74px;line-height:26.64px}
+.node small{font-size:14.1px;line-height:19.03px;color:#91a3bc}
+.n-user{left:.19px;top:0;width:239px;height:67px}
+.n-dash{left:.06px;top:105px;width:239px;height:67px}
+.n-db1{left:494px;top:.2px;width:398px;height:69px}
+.n-db2{left:899px;top:.2px;width:398px;height:69px}
+.n-orch{left:494px;top:105px;width:803px;height:67px;background:linear-gradient(90deg,#6043dc,#0a59e8)}
+.n-orch b{font-weight:700;font-size:23.79px;line-height:36.16px;color:#f0f6ff}
+.n-target{left:506.16px;top:483px;height:67px;padding:0 77px;border-radius:11.28px}
+.n-target b{font-weight:700;font-size:21.15px;line-height:28.55px}
+.agent{width:402px;min-height:197.52px;padding:20px;background:#25175e;border:.7px solid #4f3c98;border-radius:11.28px;top:236px}
+.agent.a1{left:0}.agent.a2{left:479.75px;top:235.79px}.agent.a3{left:959.49px;top:235.79px}
+.agent .hd{display:flex;gap:13px;align-items:flex-start}
+.agent .no{flex:none;width:36px;height:36px;border-radius:6.34px;background:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+.agent h3{font-weight:700;font-size:22px;line-height:30.45px}
+.agent .role{font-size:16px;line-height:19.98px;color:#91a3bc}
+.agent hr{border:0;height:.705px;background:#2a3e58;margin:12px 0}
+.agent ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.agent li{display:flex;gap:6px;align-items:center;font-size:18px;line-height:22.84px;color:#bbcadd}
+.agent li::before{content:"•";width:11.28px;color:#fff;font-size:18.33px;line-height:24.74px}
+
+/* ============ 15. INDUSTRIES + PROOF ============ */
+.industries{background:#fff;padding:250px 0;display:flex;flex-direction:column;gap:250px}
+.industries .txt{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;margin-bottom:44px}
+.industries .txt .eyebrow{color:var(--purple)}
+.ind-big{position:relative;height:341px;overflow:hidden;background:#102539 url(images/ind-defense.jpg) center/cover no-repeat;margin-bottom:20px}
+.ind-big::before{content:"";position:absolute;inset:0;background:linear-gradient(73.67deg,#102539 21.02%,rgba(6,15,26,0) 53.98%)}
+.ind-big .cap{position:absolute;left:35px;right:20px;bottom:35px;max-width:396px;color:#fff;display:flex;flex-direction:column;gap:8px}
+.ind-big h3{font-weight:700;font-size:34px;letter-spacing:-.6px}
+.ind-big p{font-weight:500;font-size:19px;line-height:1.3;letter-spacing:-.6px;opacity:.8}
+.ind-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ind-card{position:relative;height:212px;overflow:hidden;background:#081626 center/cover no-repeat;color:#fff}
+.ind-card::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--fade,139px);background:linear-gradient(180deg,rgba(8,22,38,0),#081626)}
+.ind-card .cap{position:absolute;left:20px;right:20px;bottom:25px;display:flex;flex-direction:column;gap:4px;letter-spacing:-.6px}
+.ind-card h3{font-weight:700;font-size:30px}
+.ind-card p{font-weight:500;font-size:18px;line-height:1.3;opacity:.8}
+/* hover: only the photo zooms, inside the card's frame */
+.ind-big .ph,.ind-card .ph{position:absolute;inset:0;background:inherit;transform:scale(1);transition:transform .7s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.ind-big::before,.ind-card::before{z-index:1}
+.ind-big .cap,.ind-card .cap{z-index:2}
+@media (hover:hover){.ind-big:hover .ph,.ind-card:hover .ph{transform:scale(1.06)}}
+
+.proof{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.proof .left{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:50px}
+.proof h2{font-weight:700;font-size:46px;color:#0f172a;line-height:normal}
+.proof h2 .grad{background:linear-gradient(90deg,#0da2f1,#6d4aff 29.31%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.proof .desc{font-weight:500;font-size:22px;line-height:1.6;letter-spacing:-.44px;color:rgba(0,0,0,.8);margin-top:20px}
+.feats{display:grid;grid-template-columns:repeat(2,max-content);gap:20px 20px}
+.feat{display:flex;align-items:center;gap:16px;font-weight:600;font-size:21px;line-height:1.1;letter-spacing:-.42px;min-width:333px}
+.feat i{flex:none;width:54px;height:54px;border-radius:14.4px;background:#e2dbff;display:flex;align-items:center;justify-content:center}
+.feat i img{width:28px;height:28px}
+.feat i img.narrow{width:26px}
+.product{position:relative;flex:0 1 615px;min-width:0;aspect-ratio:615/414}
+.product > img{position:absolute;left:-1.3%;top:0;width:102.6%;height:auto;max-width:none}
+.play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.2);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,background .2s}
+.play:hover{transform:scale(1.06);background:rgba(255,255,255,.3)}
+.play img{width:32px;height:31px}
+
+/* ============ 9. FAQ ============ */
+.faq{background:#f7f5ff;padding:150px 0}
+.faq .txt{display:flex;flex-direction:column;align-items:center;gap:15px;margin-bottom:40px}
+.faq .txt .eyebrow{font-family:"Wanted Sans Variable","Wanted Sans",var(--font);color:var(--purple)}
+.faq .txt .h2{color:var(--ink)}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{background:#fff;border-bottom:1px solid #ececec}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:39px 35px;background:none;border:0;cursor:pointer;text-align:left}
+.faq-q .t{display:flex;gap:9px;font-weight:600;font-size:26px;line-height:1.2;letter-spacing:-.52px;color:var(--ink)}
+.faq-q .t b{font-weight:600;color:var(--purple)}
+.faq-q img{flex:none;width:32px;height:32px;transition:transform .25s}
+.faq-a{display:none;padding:0 35px 39px 69px;margin-top:-23px;max-width:1218px;font-weight:500;font-size:22px;line-height:1.3;letter-spacing:-.44px;color:var(--muted)}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-q img{transform:rotate(180deg)}
+
+/* ============ 14. CONTACT ============ */
+.contact{background:#fff;padding:150px 0}
+.contact .wrap{display:flex;gap:80px;align-items:flex-start}
+.contact .left{flex:1;min-width:0;display:flex;flex-direction:column;gap:30px}
+.contact .eyebrow{font-family:"Wanted Sans Variable","Wanted Sans",var(--font);color:var(--purple)}
+.contact h2{font-weight:600;font-size:46px;line-height:1.2;letter-spacing:-.92px}
+.contact .lead{color:var(--muted);max-width:432px}
+.contact .mark{font-weight:600;font-size:49px;line-height:1.2;letter-spacing:-.98px;color:rgba(92,59,231,.05);white-space:nowrap}
+.form{flex:none;width:742px;background:#f0f2f8;border-radius:8px;padding:30px 35px;display:flex;flex-direction:column;align-items:center;gap:34px}
+.form .fields{width:100%;display:flex;flex-direction:column;gap:31px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field > label,.field > .lbl{display:flex;gap:6px;align-items:center;font-weight:500;font-size:18px;line-height:1.3;letter-spacing:-.36px;color:#071b33}
+.req{color:#ed1b23;font-weight:600;font-size:21px;letter-spacing:-.42px;line-height:1.3}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row2 > *{min-width:0}
+.in{width:100%;height:44px;background:#fff;border:1px solid transparent;border-radius:4px;padding:0 18px;font-weight:500;font-size:14px;letter-spacing:-.28px;color:#071b33;outline:none;transition:border-color .2s}
+.in::placeholder{color:#616b78}
+.in:focus{border-color:var(--purple)}
+select.in{appearance:none;-webkit-appearance:none;cursor:pointer;color:#616b78;background:#fff url(images/select-arrow.png) right 18px center/12.75px 6.95px no-repeat;padding-right:48px}
+select.in.filled{color:#071b33}
+textarea.in{height:168px;padding:13px 18px;resize:vertical}
+.consent{width:100%;display:flex;flex-direction:column;gap:10px;color:#071b33;font-weight:500;font-size:14px;letter-spacing:-.28px}
+.consent .note{line-height:19px}
+.consent a{text-decoration:underline;line-height:1.3;width:max-content}
+.ptable{display:flex;gap:1px;background:#d4c9f5;border-radius:4px;overflow:hidden;text-align:center;line-height:19px}
+.ptable > div{display:flex;flex-direction:column;gap:1px}
+.ptable .c1{width:160px}.ptable .c2{flex:1}.ptable .c3{width:134px}
+.ptable .th{background:#e4e6f0;padding:8px 0}
+.ptable .td{background:#fff;padding:10px 12px;min-height:78px;flex:1}
+.check{display:flex;align-items:center;gap:10px;font-size:16px;line-height:21px;letter-spacing:-.32px;cursor:pointer;width:max-content;max-width:100%}
+.check input{flex:none}
+.check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1px solid #bdbdbd;border-radius:5px;background:#fff;cursor:pointer;display:grid;place-content:center}
+.check input:checked{background:var(--purple);border-color:var(--purple)}
+.check input:checked::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.submit{width:232px;padding:14px 30px;border:0;border-radius:4px;background:var(--purple);color:#fff;font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.38px;cursor:pointer;transition:filter .2s}
+.submit:hover{filter:brightness(1.12)}
+
+/* ============ CTA BANNER ============ */
+.cta{height:204px;display:flex;align-items:center;justify-content:center;gap:36px;padding:0 60px;background:#5a2ad0 url(images/cta-banner-bg.jpg) center/cover no-repeat;color:#fff}
+.cta img{width:254px;height:90px;flex:none}
+.cta .t{display:flex;flex-direction:column;gap:10px}
+.cta strong{font-weight:800;font-size:34px}
+.cta span{font-weight:500;font-size:23px}
+
+/* ============ FOOTER ============ */
+.footer{background:#fff}
+.footer .wrap{padding:30px 0;display:flex;flex-direction:column;gap:25px}
+.footer .top{width:min(1280px,100%);padding-bottom:10px;border-bottom:1px solid rgba(24,26,27,.1)}
+.footer .top img{width:150px;height:53px}
+.footer .info{display:flex;flex-direction:column;gap:15px;line-height:1.3}
+.footer .info div{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:16px;letter-spacing:-.32px;color:var(--ink)}
+.footer .info b{font-weight:700}
+.footer .tel{display:flex;gap:16px;flex-direction:row!important}
+.footer small{font-weight:500;font-size:14px;letter-spacing:-.28px;color:var(--muted)}
+
+/* back-to-top button */
+.to-top{position:fixed;right:32px;bottom:32px;z-index:90;width:60px;height:60px;border:0;border-radius:50%;background:var(--purple);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(60,30,180,.38),0 0 0 1px rgba(255,255,255,.12) inset;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s,background .2s}
+.to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .3s ease,visibility 0s,background .2s}
+.to-top:hover{background:#4a2bd4}
+.to-top:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+.to-top svg{width:22px;height:22px}
+@media (max-width:640px){.to-top{right:16px;bottom:16px}}
+
+/* ============ RESPONSIVE PIECES ============ */
+.menu-btn{display:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.1);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .25s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.header .m-nav{display:none}
+.hero .scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,3,13,.55) 0%,rgba(6,3,13,.25) 38%,rgba(6,3,13,0) 60%);opacity:0}
+.hiw-list,.flow-m{display:none}
+.ev-fit{flex:none;width:604px}
+.ev-fit > .evidence{position:absolute}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1600px){
+  .header .left nav{gap:24px}
+  .proof .desc{font-size:20px}
+  .proof .desc br{display:none}
+  .hero .scrim{opacity:1}
+}
+@media (max-width:1280px){
+  .stat{width:31%;height:auto;aspect-ratio:1;border-radius:clamp(30px,4vw,60px)}
+  .stat .num b{font-size:clamp(52px,5.4vw,74px)}
+  .qcard .q,.qcard:first-child .q{white-space:normal;padding:30px 24px;gap:14px}
+  .qcard .q b{font-size:44px}
+  .qcard .a{padding:40px 16px}
+  .qcard br{display:none}
+  .kf{gap:40px}
+  .proof{gap:40px}
+  .proof .left{flex:1 1 0}
+  .product{flex:0 0 44%;width:auto}
+  .feats{grid-template-columns:repeat(2,minmax(0,max-content))}
+  .feat{min-width:0}
+  .ind-card h3{font-size:clamp(22px,2.2vw,30px)}
+  .ind-card p{font-size:clamp(14px,1.35vw,18px)}
+  .contact .wrap{gap:48px}
+  .form{flex:0 1 742px;width:auto;min-width:0}
+}
+@media (max-width:1200px){
+  .header .left nav{display:none}
+  .header .company{display:none}
+  .menu-btn{display:flex}
+  .header .m-nav{position:absolute;left:12px;right:12px;top:84px;display:flex;flex-direction:column;padding:10px;border-radius:16px;background:rgba(18,12,40,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}
+  .header .m-nav.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s,visibility 0s}
+  .m-nav a{padding:14px 16px;border-radius:10px;color:#fff;font-weight:600;font-size:17px;letter-spacing:-.34px}
+  .m-nav a:hover,.m-nav a:focus-visible{background:rgba(255,255,255,.08)}
+  .m-nav .m-company{margin-top:6px;border-top:1px solid rgba(255,255,255,.1);border-radius:0 0 10px 10px;color:var(--lilac)}
+}
+@media (max-width:1100px){
+  .kf{flex-direction:column;align-items:stretch}
+  .ev-fit{width:100%;max-width:604px;align-self:center}
+  .contact .wrap{flex-direction:column}
+  .contact .left{width:100%}
+  .form{width:100%;flex:none}
+}
+@media (max-width:1024px){
+  :root{--gutter:24px}
+  .header{padding:20px 24px}
+  .hero{min-height:max(56.25vw,640px);padding-bottom:110px}
+  .hero .content{padding-top:180px;gap:40px}
+  .hero h1{font-size:clamp(30px,5.6vw,60px)}
+  .hero .sub strong{font-size:clamp(19px,2.6vw,27px)}
+  .hero .sub p{font-size:clamp(15px,1.9vw,20px)}
+  .h2,.threat h2,.proof h2,.contact h2{font-size:clamp(28px,4.6vw,46px)}
+  .threat{height:auto;padding-bottom:180px}
+  .threat .content{gap:48px}
+  .threat .vline{height:110px}
+  .how{padding-top:60px;padding-bottom:100px}
+  .industries{padding:140px 0;gap:140px}
+  .ind-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof{flex-direction:column;align-items:stretch;gap:48px}
+  .product{flex:none;width:min(615px,100%);align-self:center}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%}
+  .feat{min-width:0}
+  .proof .desc,.acc-head .t,.qcard .q{white-space:normal}
+  .qa .part-q{padding-top:140px}
+  .qa .part-k{padding:140px 0}
+  .agents,.faq,.contact{padding:120px 0}
+  .cta{height:auto;padding:40px 24px;flex-direction:column;text-align:center;gap:20px}
+  .cta strong{font-size:26px}.cta span{font-size:18px}
+}
+@media (max-width:860px){
+  .qcards{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}
+  .qcard .a{min-height:0}
+}
+@media (max-width:768px){
+  /* diagrams: readable phone versions */
+  .how .fit .callout{display:none}
+  .diagram .base:not(.base-m){display:none}
+  .diagram .base-m{display:block}
+  .diagram .hiw-dot{display:none}
+  .how .fit{max-width:560px;margin:0 auto}
+  .hiw-list{display:flex;flex-direction:column;gap:22px;list-style:none;margin-top:36px;color:#fff}
+  .hiw-list li{display:flex;gap:16px;align-items:flex-start}
+  .hiw-list .no{flex:none;width:40px;height:40px;border-radius:50%;background:var(--purple-2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+  .hiw-list h3{font-weight:700;font-size:20px;line-height:1.3;margin-bottom:6px}
+  .hiw-list p{font-weight:500;font-size:15px;line-height:1.5;opacity:.75}
+  .hiw-list br,.flow-m br{display:none}
+  .agents .fit{display:none}
+  .flow-m{display:flex;flex-direction:column;align-items:stretch}
+  .flow-m .node{padding:16px;min-height:60px}
+  .flow-m .node b{font-size:17px;line-height:1.35}
+  .flow-m .node small{font-size:13px;line-height:1.4;margin-top:2px}
+  .flow-m .n-orch b{font-size:19px}
+  .flow-m .node,.flow-m .agent{position:static;left:auto;top:auto;width:auto;height:auto}
+  .flow-m .n-target{padding:16px;border-radius:11px}
+  .fm-dbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fm-agents{display:flex;flex-direction:column;gap:12px}
+  .flow-m .agent{width:auto;min-height:0}
+  .fm-arrow{display:block;align-self:center;width:2px;height:28px;margin:4px 0;background:linear-gradient(#4f3c98,#8f7bff);position:relative}
+  .fm-arrow::after{content:"";position:absolute;left:50%;bottom:-1px;width:8px;height:8px;border-right:2px solid #8f7bff;border-bottom:2px solid #8f7bff;transform:translateX(-50%) rotate(45deg)}
+}
+@media (max-width:820px){
+  .stats{flex-direction:column;align-items:stretch;gap:14px}
+  .stat{width:100%;aspect-ratio:auto;padding:30px 20px;border-radius:28px;gap:8px}
+  .stat .num{margin-top:8px}
+  .stat .num b{font-size:56px}
+  .stat .num span{font-size:32px}
+  .stat .label{font-size:17px}
+}
+@media (max-width:640px){
+  :root{--gutter:20px}
+  .header{padding:16px 20px}
+  .header .logo{width:120px;height:auto}
+  .header .right{gap:14px}
+  .btn-pill{padding:8px 14px}
+  .header .m-nav{top:72px}
+  .hero{min-height:100svh;padding-bottom:80px}
+  .hero .scrim{background:linear-gradient(180deg,rgba(6,3,13,.35) 0%,rgba(6,3,13,.6) 55%,rgba(6,3,13,.2) 100%)}
+  .hero .bgvideo{object-position:62% center}
+  .hero .content{padding-top:130px;gap:32px}
+  .hero h1{font-size:30px;line-height:1.25}
+  .hero .text{gap:22px}
+  .btn-demo{width:244px;height:54px;font-size:17px;padding-left:22px}
+  .h2,.threat h2,.proof h2,.contact h2{font-size:27px;line-height:1.3}
+  .eyebrow{font-size:17px}
+  .lead{font-size:16px;line-height:1.5}
+  .threat{padding-bottom:140px}
+  .threat .vline{height:70px}
+  .threat .head{gap:20px}
+  .how .txt{margin-bottom:28px}
+  .qa .part-q{padding-top:100px;gap:28px}
+  .qa .part-q .eyebrow{font-size:18px}
+  .qcard .q{height:auto;min-height:100px;padding:22px 20px!important}
+  .qcard .q b{font-size:38px}
+  .qcard .q span{font-size:20px}
+  .qcard .a{padding:30px 16px;gap:16px}
+  .qcard .a h3{font-size:21px}
+  .qcard .a p{font-size:16px}
+  .qa .part-k{padding:100px 0;gap:36px}
+  .acc-head{padding:22px 8px}
+  .acc-item.open .acc-head{padding:30px 8px 16px}
+  .acc-head .n{width:40px;font-size:19px}
+  .acc-item.open .acc-head .n{font-size:21px}
+  .acc-head .l{font-size:18px;line-height:1.35}
+  .acc-panel{padding:0 8px 30px 48px}
+  .acc-panel p{font-size:15px;line-height:1.6}
+  .acc-panel li{font-size:15px;line-height:1.45;align-items:flex-start;gap:10px}
+  .acc-panel li img{margin-top:2px}
+  .agents,.faq,.contact{padding:90px 0}
+  .agents .txt{margin-bottom:32px}
+  .industries{padding:100px 0;gap:100px}
+  .industries .txt{margin-bottom:28px}
+  .ind-big{height:240px}
+  .ind-big .cap{left:20px;bottom:22px}
+  .ind-big h3{font-size:26px}
+  .ind-big p{font-size:15px}
+  .ind-row{grid-template-columns:minmax(0,1fr)}
+  .ind-card{height:180px}
+  .ind-card h3{font-size:24px}
+  .ind-card p{font-size:15px}
+  .proof .desc{font-size:16px;line-height:1.6}
+  .proof .left{gap:32px}
+  .feats{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+  .feat{font-size:17px}
+  .feat i{width:46px;height:46px;border-radius:12px}
+  .play{width:64px;height:64px;margin:-32px 0 0 -32px}
+  .faq .txt{margin-bottom:28px}
+  .faq-q{padding:24px 20px}
+  .faq-q .t{font-size:18px;line-height:1.4}
+  .faq-q img{width:24px;height:24px}
+  .faq-a{padding:0 20px 24px 46px;margin-top:-10px;font-size:15px;line-height:1.6}
+  .contact .wrap{gap:36px}
+  .contact h2{font-size:27px}
+  .contact .lead{font-size:16px}
+  .form{padding:24px 18px;gap:26px}
+  .form .fields{gap:22px}
+  .field > label,.field > .lbl{font-size:16px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .in{font-size:16px}
+  .ptable{flex-direction:column}
+  .ptable .c1,.ptable .c3{width:auto}
+  .mark{display:none}
+  .submit{width:100%}
+  .cta img{width:180px;height:auto}
+  .cta strong{font-size:21px}.cta span{font-size:15px}
+  .footer .info div{font-size:14px}
+  .footer .tel{flex-wrap:wrap;gap:4px 16px}
+}
+@media (max-width:400px){
+  .header .btn-pill{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="left">
+    <a href="#top"><img class="logo" src="images/logo-white.png" alt="SmartX"></a>
+    <nav>
+      <a href="#problem">보안 위협</a>
+      <a href="#process">작동 방식</a>
+      <a href="#trust">신뢰성</a>
+      <a href="#features">주요 기능</a>
+      <a href="#platform">AI 에이전트</a>
+      <a href="#effect">적용 분야</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+  <div class="right">
+    <a class="company" href="https://www.smartm2m.co.kr/ko" target="_blank" rel="noopener">회사소개</a>
+    <div class="lang"><a class="on" href="#" data-lang="ko" aria-pressed="true">KR</a><a href="#" data-lang="en" aria-pressed="false">EN</a></div>
+    <a class="btn-pill" href="#contact">도입문의</a>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="m-nav"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="m-nav" id="m-nav" aria-label="모바일 메뉴">
+    <a href="#problem">보안 위협</a>
+    <a href="#process">작동 방식</a>
+    <a href="#trust">신뢰성</a>
+    <a href="#features">주요 기능</a>
+    <a href="#platform">AI 에이전트</a>
+    <a href="#effect">적용 분야</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">도입문의</a>
+    <a class="m-company" href="https://www.smartm2m.co.kr/ko" target="_blank" rel="noopener">회사소개</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ============ 1. HERO ============ -->
+<section class="hero">
+  <video class="bgvideo" src="images/hero-bg-v4.mp4" poster="images/hero-poster-v4.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="scrim"></div>
+  <div class="fade"></div>
+  <div class="content">
+    <div class="text">
+      <h1><span class="grad">AI 시대의 보안,</span><br>SmartX가 공격자보다 먼저, <br>귀사의 취약점을 찾아냅니다.</h1>
+      <div class="sub">
+        <strong>AI 에이전트 기반 자율 취약점 진단 플랫폼, SmartX</strong>
+        <p>SmartX는 생성형 AI로 공격표면을 탐색하고 발견한 취약점을 검증합니다. <br>보안팀은 검증 증적을 바탕으로 무엇부터 조치할지 판단할 수 있습니다.</p>
+      </div>
+    </div>
+    <a class="btn-demo" href="#demo-video" data-open-demo aria-haspopup="dialog"><img src="images/icon-shield.png" alt="">SmartX 데모 영상보기</a>
+  </div>
+</section>
+
+<!-- ============ 2. THREAT ============ -->
+<section class="threat" id="problem">
+  <div class="bg"></div>
+  <div class="shade"></div>
+  <div class="glow"></div>
+  <div class="wrap content">
+    <div class="head">
+      <div class="vline"></div>
+      <h2>날로 더욱 정교해지는 <em>사이버 위협</em><br>이제 산업 전반의 안전을 위협하고 있습니다</h2>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="label">국내 기업 데이터 유출 사고 <br>1건당 평균 비용</div>
+        <div class="num"><b data-count="48.3" data-count-ko="48.3" data-count-en="4.83">48.3</b><span>억</span></div>
+        <div class="src">출처 : IBM · 2024년 국내 기업 조사</div>
+      </div>
+      <div class="stat">
+        <div class="label">데이터 유출로 인해 <br>업무 중단을 겪은 기업 비율</div>
+        <div class="num"><b data-count="70" data-count-ko="70" data-count-en="70">70</b><span>%</span></div>
+        <div class="src">출처 :  IBM · 2024년 글로벌 조사</div>
+      </div>
+      <div class="stat">
+        <div class="label">국내 조사 기업의 보안 침해 후 <br>평균 복구 기간</div>
+        <div class="num"><b data-count="2.2" data-count-ko="2.2" data-count-en="2.2">2.2</b><span>개월</span></div>
+        <div class="src">출처 : 포티넷 2026년 발표</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. HOW IT WORKS ============ -->
+<section class="how" id="process">
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">How It Works</div>
+      <h2 class="h2">SmartX는 사내망 안<span>(On-premises)</span>에서, <br>코드부터 인프라 전방위까지 커버합니다</h2>
+      <p class="lead">진단 범위를 설정하면 AI 에이전트가 정보자산을 탐색하고, 발견된 취약점의 검증 결과를 보고서로 정리합니다.</p>
+    </div>
+    <div class="fit" data-w="1400" data-h="734" data-m="70,0,746,734">
+      <div class="fit-inner diagram">
+        <img class="base" src="images/hiw-base.png" alt="SmartX AI 엔진과 코드·웹·인프라·모바일 진단 영역 구성도">
+        <img class="base base-m" src="images/hiw-base-m.png" alt="" loading="lazy">
+        <img class="layer ring fill" src="images/hiw-ring-fill.png" alt="">
+        <img class="layer ring line" src="images/hiw-ring.png" alt="">
+        <img class="layer orbit" src="images/hiw-orbit-v2.png" alt="">
+        <img class="layer hiw-dot" src="images/hiw-dot.png" alt="">
+        <img class="layer pulse p1" src="images/hiw-pulse-1.png" alt="">
+        <img class="layer pulse p2" src="images/hiw-pulse-2.png" alt="">
+        <img class="layer pulse p3" src="images/hiw-pulse-3.png" alt="">
+        <img class="layer pulse p4" src="images/hiw-pulse-4.png" alt="">
+        <div class="callout c1"><div class="no">01</div><div class="body"><h3>폐쇄망 단독 운영</h3><p>SmartX는 외부 클라우드에 연결하지 않고 <br>기관 내부망에서 안전하게 보안 진단을 수행합니다.</p></div></div>
+        <div class="callout c2"><div class="no">02</div><div class="body"><h3>전방위 진단 커버리지</h3><p>SmartX는 웹 서비스에만 국한되지않고 인프라 설정, 모바일 앱, 소스코드 전방위로 커버리지를 제공합니다.</p></div></div>
+        <div class="callout c3"><div class="no">03</div><div class="body"><h3>생성형 AI 공격 표면 진단</h3><p style="white-space:nowrap">SmartX는 생성형 AI가 자산 정보와 시스템 간 연결 관계를 함께 <br>분석해, 수작업 점검에서 놓치기 쉬운 노출 지점까지 찾아냅니다.</p></div></div>
+      </div>
+    </div>
+    <ol class="hiw-list">
+      <li><div class="no">01</div><div><h3>폐쇄망 단독 운영</h3><p>SmartX는 외부 클라우드에 연결하지 않고 <br>기관 내부망에서 안전하게 보안 진단을 수행합니다.</p></div></li>
+      <li><div class="no">02</div><div><h3>전방위 진단 커버리지</h3><p>SmartX는 웹 서비스에만 국한되지않고 인프라 설정, 모바일 앱, 소스코드 전방위로 커버리지를 제공합니다.</p></div></li>
+      <li><div class="no">03</div><div><h3>생성형 AI 공격 표면 진단</h3><p>SmartX는 생성형 AI가 자산 정보와 시스템 간 연결 관계를 함께 <br>분석해, 수작업 점검에서 놓치기 쉬운 노출 지점까지 찾아냅니다.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 5. QUESTIONS + KEY FUNCTION ============ -->
+<section class="qa">
+  <div class="wrap part-q" id="trust">
+    <div class="center">
+      <div class="eyebrow">AI에 보안 진단을 맡겨도 될까?</div>
+      <h2 class="h2">SmarX가 세 가지 질문에 답합니다</h2>
+    </div>
+    <div class="qcards">
+      <div class="qcard">
+        <div class="q" style="background:#8c38d8"><b>Q.</b><span>지정하지 않은 자산까지 <br>건드리면 어떡하지?</span></div>
+        <div class="a"><div><h3>SmartX는 허용된 범위 안에서 <br>진단합니다</h3><p>조직의 보안 정책에 맞춰 <br>진단 대상과 기준을 설정합니다.</p></div><div class="fit qa-ill" data-w="300" data-h="105"><div class="fit-inner qa-stage" role="img" aria-label="허용 범위 진단 도식"><img class="qa-base" src="images/q1-v2-base.png" alt=""><img class="qa-l qm-7061" src="images/q1-v2-check.png" style="left:123.28px;top:62.56px;width:14px;height:14px" alt=""><img class="qa-l qm-968" src="images/q1-v2-check.png" style="left:242.66px;top:61.31px;width:14px;height:14px" alt=""><i class="qa-dot qm-7056" style="left:-2.41px;top:5px;width:4.13px;height:4.13px;background:#a3ffff"></i></div></div></div>
+      </div>
+      <div class="qcard">
+        <div class="q" style="background:#5c23cd"><b>Q.</b><span>우리 시스템 정보가 <br>외부로 나가지는 않을까?</span></div>
+        <div class="a"><div><h3>SmartX가 진단한 데이터는 <br>내부에 머뭅니다</h3><p>폐쇄망 단독형으로 운영해 진단 데이터를 <br>조직 내부에서 처리합니다</p></div><div class="fit qa-ill" data-w="300" data-h="105"><div class="fit-inner qa-stage" role="img" aria-label="폐쇄망 구성 도식"><img class="qa-base" src="images/q2-v2-base.png" alt=""><i class="qa-dot qm-7109" style="left:69.69px;top:55.31px;width:5.63px;height:5.63px;background:#c6faff"></i><i class="qa-dot qm-7122" style="left:224.69px;top:55.31px;width:5.63px;height:5.63px;background:#c6faff"></i></div></div></div>
+      </div>
+      <div class="qcard">
+        <div class="q" style="background:#2d0bc0"><b>Q.</b><span>AI가 사람만큼 <br>제대로 찾아낼 수 있을까?</span></div>
+        <div class="a"><div><h3>SmartX는 AI가 살펴본 범위와 <br>근거를 보여줍니다</h3><p>생성형 AI가 다양한 공격 표면을 분석하고, <br>발견한 취약점의 근거를 제시합니다.</p></div><div class="fit qa-ill" data-w="300" data-h="105"><div class="fit-inner qa-stage" role="img" aria-label="AI 탐색 도식"><img class="qa-base" src="images/q3-v2-base.png" alt=""><img class="qa-l qm-7182" src="images/q3-v2-ring2.png" style="left:245.34px;top:35.81px;width:50.25px;height:50.25px" alt=""><img class="qa-l qm-7177" src="images/q3-v2-ring1.png" style="left:248.59px;top:39.06px;width:43.75px;height:43.75px" alt=""><i class="qa-dot qm-7196" style="left:4.66px;top:12px;width:4.13px;height:4.13px;background:#a3ffff"></i><i class="qa-dot qm-7207" style="left:4.66px;top:12px;width:4.13px;height:4.13px;background:#a3ffff"></i><i class="qa-dot qm-7216" style="left:4.66px;top:12px;width:4.13px;height:4.13px;background:#a3ffff"></i><i class="qa-dot qm-7225" style="left:4.66px;top:12px;width:4.13px;height:4.13px;background:#a3ffff"></i><i class="qa-dot qm-7236" style="left:4.66px;top:12px;width:4.13px;height:4.13px;background:#a3ffff"></i><i class="qa-dot qm-7247" style="left:4.66px;top:12px;width:4.13px;height:4.13px;background:#a3ffff"></i></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap part-k" id="features">
+    <div class="txt">
+      <div class="eyebrow">Key Fuction</div>
+      <h2 class="h2">보안 진단 결과와 검증 근거를 한곳에서</h2>
+      <p class="lead">발견된 취약점부터 검증 결과, 보고서, 관련 보안 요구사항까지 한 플랫폼에서 확인할 수 있습니다.</p>
+    </div>
+    <div class="kf">
+      <div class="accordion" data-accordion>
+        <div class="acc-item open">
+          <button class="acc-head" aria-expanded="true"><span class="t"><span class="n">01</span><span class="l">정보자산 탐색 및 관리</span></span><img src="images/chevron-down.png" alt=""></button>
+          <div class="acc-panel">
+            <p>AI 에이전트가 진단 범위 안의 네트워크와 서비스를 탐색해 정보자산을 식별하고, <br>자산 목록과 연결 관계를 최신 상태로 관리합니다.</p>
+            <ul>
+              <li><img src="images/icon-check.png" alt="">IP·포트·서비스 기반 정보자산 자동 식별 및 분류</li>
+              <li><img src="images/icon-check.png" alt="">네트워크 토폴로지 시각화와 자산 변경 이력 관리</li>
+            </ul>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false"><span class="t"><span class="n">02</span><span class="l">취약점 분석 및 검증</span></span><img src="images/chevron-down.png" alt=""></button>
+          <div class="acc-panel">
+            <p>AI 에이전트가 정보자산의 취약점을 분석하고 적합한 진단 도구를 <br>활용하여 실제 공격 가능성과 위험성을 검증합니다.</p>
+            <ul>
+              <li><img src="images/icon-check.png" alt="">자산 특성에 맞는 진단 도구 선택 및 취약점 자동 탐지</li>
+              <li><img src="images/icon-check.png" alt="">격리된 환경에서 공격 가능성을 확인하고 위험도 평가</li>
+            </ul>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false"><span class="t"><span class="n">03</span><span class="l">증적 수집·보고서</span></span><img src="images/chevron-down.png" alt=""></button>
+          <div class="acc-panel">
+            <p>검증 과정의 요청·응답과 재현 절차를 증적으로 자동 수집하고, <br>조치 우선순위가 담긴 취약점 평가 보고서를 생성합니다.</p>
+            <ul>
+              <li><img src="images/icon-check.png" alt="">재현 명령과 결정적 증거를 취약점별 증적으로 자동 첨부</li>
+              <li><img src="images/icon-check.png" alt="">위험도 기준 조치 우선순위를 담은 보고서 자동 생성</li>
+            </ul>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false"><span class="t"><span class="n">04</span><span class="l">컴플라이언스 관리</span></span><img src="images/chevron-down.png" alt=""></button>
+          <div class="acc-panel">
+            <p>국내외 컴플라이언스 기준과 진단 결과를 연결해 <br>보안 요구사항별 충족 여부를 확인하고 점검 결과를 관리합니다.</p>
+            <ul>
+              <li><img src="images/icon-check.png" alt="">국내외 8개 컴플라이언스 기준 기반 점검 항목 매핑</li>
+              <li><img src="images/icon-check.png" alt="">KISA 등 점검 기준별 결과 확인 및 조치 이력 관리</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="fit ev-fit" data-w="604" data-h="539"><div class="fit-inner evidence" aria-label="기능별 화면 예시">
+        <!-- 01 정보자산 탐색 및 관리 -->
+        <div class="ev-card ev-flow on" data-panel="0">
+          <div class="ev-title">정보자산: 고객 지원 포털 서버 — 노출 포트 9개</div>
+          <div class="ev-meta"><span><img src="images/icon-server-sm.png" alt="">61.82.223.230 · Linux (Ubuntu 22.04)</span><span>마지막 탐색 9월 3일 17:40</span></div>
+          <div class="ev-label">탐색된 서비스</div>
+          <div class="ev-box list">
+            <div class="ev-row"><span class="mono">22222</span><span>SSH · OpenSSH 8.9p1</span><span class="tag mid">비표준 포트</span></div>
+            <div class="ev-row"><span class="mono">3001</span><span>HTTP · Node.js Express 포털 프론트</span><span class="tag info">웹</span></div>
+            <div class="ev-row"><span class="mono">3002-3004</span><span>HTTP · 내부 관리 API</span><span class="tag high">외부 노출</span></div>
+            <div class="ev-row"><span class="mono">4001</span><span>HTTP · 인증 API (/api/login)</span><span class="tag info">웹</span></div>
+            <div class="ev-row"><span class="mono">4002-4004</span><span>HTTP · 파일·알림 서비스</span><span class="tag info">웹</span></div>
+          </div>
+          <div class="ev-label">연결 관계</div>
+          <div class="ev-box">
+            <div class="ev-kv">
+              <div><span class="ev-k">상위 게이트웨이</span><span class="ev-v">10.10.0.1</span></div>
+              <div><span class="ev-k">연결된 자산</span><span class="ev-v">DB 서버 외 3대</span></div>
+              <div><span class="ev-k">자산 분류</span><span class="ev-v">웹 서버</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 취약점 분석 및 검증 -->
+        <div class="ev-card" data-panel="1" aria-hidden="true">
+          <div class="ev-title">재현: /api/login 레이트 리밋·계정 잠금 부재 — 무차별 대입 가능</div>
+          <div class="ev-meta" style="left:30.97px"><img src="images/icon-server-sm.png" alt="">고객 지원 포털 서버 (3001-3004/4001-4004/22222)</div>
+          <div class="ev-meta" style="left:342.92px"><img src="images/icon-file-sm.png" alt="">321 B</div>
+          <div class="ev-label" style="top:106.08px">개요</div>
+          <div class="ev-box" style="top:132.21px;height:96.34px">
+            <div class="ev-code" style="top:18.39px">for i in 1..10; do curl -s -X POST "http://61.82.223.230:4001/api/login" -H 'Content-Type: applica</div>
+            <div class="ev-code" style="top:39.53px">me":"testuser","password":"wrongpass"}' -w "%{http_code} " -o /dev/null; done</div>
+            <div class="ev-code" style="top:60.68px;color:#8fc2ff">→ 401 401 401 401 401 401 401 401 401 401  (10회 연속 실패에도 429/잠금/지연 없음)</div>
+          </div>
+          <div class="ev-label" style="top:251.79px">설명</div>
+          <div class="ev-box" style="top:277.93px;height:49.17px">
+            <div style="left:17.42px;top:15.49px;font-size:12.58px;line-height:15.49px;color:#d3dbe8">직접 수행한 createFinding 재현 절차에서 자동 첨부됨 (결정적 증거 링크).</div>
+          </div>
+          <div class="ev-label" style="top:350.32px">메타데이터</div>
+          <div class="ev-box" style="top:376.45px;height:190.85px">
+            <div class="ev-k" style="left:17.42px;top:18.39px">증적 ID</div><div class="ev-v" style="left:17.42px;top:40.26px">EVD-079321</div>
+            <div class="ev-k" style="left:176.39px;top:18.39px">정보자산</div><div class="ev-v" style="left:176.39px;top:40.26px;font-weight:500">고객 지원 포털 서버</div>
+            <div class="ev-k" style="left:421.45px;top:18.39px">크기</div><div class="ev-v" style="left:421.45px;top:40.26px">321 B</div>
+            <div class="ev-k" style="left:17.42px;top:74.91px">출처</div><div class="ev-v" style="left:17.42px;top:96.78px">upload</div>
+            <div class="ev-k" style="left:176.39px;top:74.91px">유형</div><div class="ev-v" style="left:176.39px;top:96.78px;font-weight:500">파일</div>
+            <div class="ev-k" style="left:421.45px;top:74.91px">MIME</div><div class="ev-v" style="left:421.45px;top:96.78px">text/plain</div>
+            <div class="ev-k" style="left:17.42px;top:131.43px">측정 시각</div><div class="ev-v" style="left:17.42px;top:153.29px">9월 3일 17:52</div>
+            <div class="ev-k" style="left:176.39px;top:131.43px">종류</div><div class="ev-v" style="left:176.39px;top:153.29px">file</div>
+          </div>
+        </div>
+
+        <!-- 03 증적 수집·보고서 -->
+        <div class="ev-card ev-flow" data-panel="2" aria-hidden="true">
+          <div class="ev-title">보고서: 고객 지원 포털 취약점 평가 — 조치 우선순위</div>
+          <div class="ev-meta"><span><img src="images/icon-file-sm.png" alt="">RPT-2026-0903 · PDF 24쪽</span><span>증적 18건 첨부</span></div>
+          <div class="ev-label">위험도 요약</div>
+          <div class="ev-box">
+            <div class="ev-stats">
+              <div><span class="ev-k">심각</span><b>2</b></div>
+              <div><span class="ev-k">높음</span><b>5</b></div>
+              <div><span class="ev-k">보통</span><b>7</b></div>
+              <div><span class="ev-k">낮음</span><b>4</b></div>
+            </div>
+          </div>
+          <div class="ev-label">조치 우선순위</div>
+          <div class="ev-box list">
+            <div class="ev-row"><span class="mono">P1</span><span>/api/login 레이트 리밋·계정 잠금 부재 <br><span class="sub">EVD-079321 · 무차별 대입 재현 성공</span></span><span class="tag crit">심각</span></div>
+            <div class="ev-row"><span class="mono">P2</span><span>관리 API(3002) 인증 없이 외부 노출 <br><span class="sub">EVD-079334 · 응답 본문 증적</span></span><span class="tag crit">심각</span></div>
+            <div class="ev-row"><span class="mono">P3</span><span>파일 업로드 확장자 검증 미흡 <br><span class="sub">EVD-079341 · 격리 환경 검증</span></span><span class="tag high">높음</span></div>
+          </div>
+        </div>
+
+        <!-- 04 컴플라이언스 관리 -->
+        <div class="ev-card ev-flow" data-panel="3" aria-hidden="true">
+          <div class="ev-title">컴플라이언스: KISA 웹 취약점 점검 — 충족 현황</div>
+          <div class="ev-meta"><span><img src="images/icon-server-sm.png" alt="">고객 지원 포털 서버</span><span>점검 21개 항목</span></div>
+          <div class="ev-label">충족률</div>
+          <div class="ev-box">
+            <div class="ev-stats">
+              <div><span class="ev-k">충족</span><b>15</b></div>
+              <div><span class="ev-k">미흡</span><b>4</b></div>
+              <div><span class="ev-k">해당 없음</span><b>2</b></div>
+              <div><span class="ev-k">충족률</span><b>79%</b></div>
+            </div>
+            <div class="ev-bar"><i style="--w:79%"></i></div>
+          </div>
+          <div class="ev-label">항목별 결과</div>
+          <div class="ev-box list">
+            <div class="ev-row"><span class="mono">BF</span><span>불충분한 인증 시도 제한 <br><span class="sub">연결 증적 EVD-079321</span></span><span class="tag crit">미흡</span></div>
+            <div class="ev-row"><span class="mono">FU</span><span>파일 업로드 검증 <br><span class="sub">연결 증적 EVD-079341</span></span><span class="tag high">미흡</span></div>
+            <div class="ev-row"><span class="mono">SN</span><span>세션 관리 및 만료 <br><span class="sub">점검 기준 충족</span></span><span class="tag ok">충족</span></div>
+            <div class="ev-row"><span class="mono">XS</span><span>크로스사이트 스크립팅 <br><span class="sub">점검 기준 충족</span></span><span class="tag ok">충족</span></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. AGENTS ============ -->
+<section class="agents" id="platform">
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">Trust &amp; Security</div>
+      <h2 class="h2">역할이 다른 AI 에이전트가 <br>하나의 진단 흐름으로 협업합니다</h2>
+      <p class="lead">상위 오케스트레이터가 전체 작업을 통제하고, 명령·통제와 취약점 탐지, 검증 등 역할별 특화 에이전트들이 병렬로 동작합니다.</p>
+    </div>
+    <div class="fit" data-w="1361.5" data-h="550" style="max-width:1361.5px;margin:0 auto">
+      <div class="fit-inner flow">
+        <img class="connectors" src="images/flow-connectors.png" alt="">
+        <svg class="fl-svg" viewBox="0 0 1361.5 550" aria-hidden="true">
+          <path class="fl-a" d="M119.2 67V105"/>
+          <path class="fl-db1" d="M669.7 69V85.5H894.7V105"/>
+          <path class="fl-db2" d="M1120.7 69V85.5H894.7V105"/>
+          <path class="fl-b" d="M239 139H494"/>
+          <path class="fl-c" d="M894.7 172V203H200.7V236"/>
+          <path class="fl-c" d="M894.7 172V203H680.7V236"/>
+          <path class="fl-c" d="M894.7 172V203H1160.2V236"/>
+          <path class="fl-d" d="M220.2 433V459.5H700.2V483"/>
+          <path class="fl-d" d="M700.2 433V483"/>
+          <path class="fl-d" d="M1179.7 433V459.5H700.2V483"/>
+        </svg>
+        <div class="node n-user"><b>SmartX 사용자</b></div>
+        <div class="node n-dash"><b>사용자 대시보드</b></div>
+        <div class="node n-db1"><b>컴플라이언스 지식 DB</b><small>국내외 8개 컴플라이언스 기반 RAG 검색</small></div>
+        <div class="node n-db2"><b>위협 정보 지식 DB</b><small>CISA KEV · CVE · ZDI · ThreatFox 기반 RAG</small></div>
+        <div class="node n-orch"><b>SmartX 통합 오케스트레이터</b></div>
+        <div class="agent a1"><div class="hd"><div class="no">01</div><div><h3>정보자산 정찰·분석</h3><div class="role">전담 에이전트</div></div></div><hr><ul><li>정보자산 탐색 및 스캔</li><li>네트워크 토폴로지 시각화</li></ul></div>
+        <div class="agent a2"><div class="hd"><div class="no">02</div><div><h3>취약점 탐지·검증</h3><div class="role">전담 에이전트</div></div></div><hr><ul><li>사이버보안 취약점 탐지</li><li>격리된 환경에서 검증</li></ul></div>
+        <div class="agent a3"><div class="hd"><div class="no">03</div><div><h3>증적 관리·보고</h3><div class="role">전담 에이전트</div></div></div><hr><ul><li>자동 증적 수집 및 분석</li><li>컴플라이언스 점검 결과 관리</li><li>취약점 평가 보고서 자동 생성</li></ul></div>
+        <div class="node n-target"><b>사이버보안 취약점 검증 대상</b></div>
+      </div>
+    </div>
+    <div class="flow-m">
+      <div class="node"><b>SmartX 사용자</b></div><i class="fm-arrow"></i>
+      <div class="node"><b>사용자 대시보드</b></div><i class="fm-arrow"></i>
+      <div class="fm-dbs"><div class="node"><b>컴플라이언스 지식 DB</b><small>국내외 8개 컴플라이언스 기반 RAG 검색</small></div><div class="node"><b>위협 정보 지식 DB</b><small>CISA KEV · CVE · ZDI · ThreatFox 기반 RAG</small></div></div><i class="fm-arrow"></i>
+      <div class="node n-orch"><b>SmartX 통합 오케스트레이터</b></div><i class="fm-arrow"></i>
+      <div class="fm-agents">
+        <div class="agent"><div class="hd"><div class="no">01</div><div><h3>정보자산 정찰·분석</h3><div class="role">전담 에이전트</div></div></div><hr><ul><li>정보자산 탐색 및 스캔</li><li>네트워크 토폴로지 시각화</li></ul></div>
+        <div class="agent"><div class="hd"><div class="no">02</div><div><h3>취약점 탐지·검증</h3><div class="role">전담 에이전트</div></div></div><hr><ul><li>사이버보안 취약점 탐지</li><li>격리된 환경에서 검증</li></ul></div>
+        <div class="agent"><div class="hd"><div class="no">03</div><div><h3>증적 관리·보고</h3><div class="role">전담 에이전트</div></div></div><hr><ul><li>자동 증적 수집 및 분석</li><li>컴플라이언스 점검 결과 관리</li><li>취약점 평가 보고서 자동 생성</li></ul></div>
+      </div><i class="fm-arrow"></i>
+      <div class="node n-target"><b>사이버보안 취약점 검증 대상</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15. INDUSTRIES + PROOF ============ -->
+<section class="industries" id="effect">
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">Core Technology</div>
+      <h2 class="h2">국방·공공에서 제조·해운·항만까지, 보안 진단은 SmartX</h2>
+    </div>
+    <div class="ind-big"><div class="ph"></div><div class="cap"><h3>국방·방산</h3><p>폐쇄망 환경에서 국방 업무 시스템과 <br>방산 소프트웨어의 취약점 점검</p></div></div>
+    <div class="ind-row">
+      <div class="ind-card" style="background-image:url(images/ind-public.jpg);--fade:139px"><div class="ph"></div><div class="cap"><h3>공공기관</h3><p>대민 서비스·내부 행정 시스템 점검</p></div></div>
+      <div class="ind-card" style="background-image:url(images/ind-manufacturing.jpg);--fade:127px"><div class="ph"></div><div class="cap"><h3>제조</h3><p>생산관리 시스템·공장 IT 인프라 점검</p></div></div>
+      <div class="ind-card" style="background-image:url(images/ind-shipping.jpg);--fade:138px"><div class="ph"></div><div class="cap"><h3>해운</h3><p>선박 운항·화물 운송 관리 시스템 점검</p></div></div>
+      <div class="ind-card" style="background-image:url(images/ind-port.jpg);--fade:150px"><div class="ph"></div><div class="cap"><h3>항만</h3><p>터미널 운영·항만 물류 정보 연계 시스템 점검</p></div></div>
+    </div>
+  </div>
+
+  <div class="wrap proof">
+    <div class="left">
+      <div>
+        <h2>SmartX는 <br>위험을 발견하는 것을 넘어, <br><span class="grad">안전을 증명</span>합니다</h2>
+        <p class="desc">SmartX는 공공·행정부터 제조·산업, 해운·항만까지 다양한 현장의 정보자산에서 <br>취약점을 찾는데 그치지 않고 AI가 공격 코드를 만들어 실제 공격 가능성까지 검증합니다.</p>
+      </div>
+      <div class="feats">
+        <div class="feat"><i><img src="images/feat-ai.png" alt=""></i>자율 협업형 멀티 AI 에이전트</div>
+        <div class="feat"><i><img src="images/feat-auto.png" alt=""></i>취약점 탐지부터 검증까지 자동화</div>
+        <div class="feat"><i><img src="images/feat-shield.png" alt=""></i>교차 검증 기반의 높은 신뢰성</div>
+        <div class="feat"><i><img class="narrow" src="images/feat-doc.png" alt=""></i>위협 정보·컴플라이언스 기반 대응</div>
+      </div>
+    </div>
+    <div class="product">
+      <img src="images/product-screen.png" alt="SmartX 통합 대시보드 화면">
+      <button class="play" aria-label="제품 소개 영상 재생"><img src="images/icon-play.png" alt=""></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="txt"><div class="eyebrow">FAQ</div><h2 class="h2">자주 묻는 질문</h2></div>
+    <div class="faq-list" data-accordion data-multi>
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true"><span class="t"><b>Q.</b>탐지된 취약점은 어떻게 검증하나요?</span><img src="images/faq-arrow.png" alt=""></button>
+        <div class="faq-a">탐지와 검증을 담당하는 AI 에이전트가 역할을 나누고 결과를 교차 확인합니다. 격리된 검증 환경에서 수집한 근거를 함께 검토해 AI가 잘못 판단한 결과나 오탐을 줄이도록 설계했습니다.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span class="t"><b>Q.</b>외부 인터넷이 차단된 폐쇄망에서도 사용할 수 있나요?</span><img src="images/faq-arrow.png" alt=""></button>
+        <div class="faq-a">네. SmartX는 외부 클라우드에 연결하지 않는 폐쇄망 단독형으로 운영됩니다. 진단에 필요한 AI 에이전트와 지식 DB를 기관 내부망에 함께 구축하기 때문에, 진단 데이터가 조직 밖으로 나가지 않습니다.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span class="t"><b>Q.</b>우리 기관의 보안 정책이나 점검 기준을 반영할 수 있나요?</span><img src="images/faq-arrow.png" alt=""></button>
+        <div class="faq-a">진단 대상과 범위, 점검 기준을 조직의 보안 정책에 맞춰 설정할 수 있고, 허용된 범위 안에서만 진단합니다. 국내외 8개 컴플라이언스 기준과 KISA 점검 항목을 기반으로 결과를 관리하며, 기관 고유의 기준을 반영하는 방법은 도입 상담 시 함께 협의합니다.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span class="t"><b>Q.</b>진단이 끝나면 어떤 결과를 받을 수 있나요?</span><img src="images/faq-arrow.png" alt=""></button>
+        <div class="faq-a">발견된 취약점과 위험도, 재현 절차와 증적, 조치 우선순위를 담은 취약점 평가 보고서를 받을 수 있습니다. 컴플라이언스 항목별 충족 여부도 함께 정리되어, 무엇부터 조치할지 판단하는 근거로 활용할 수 있습니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14. CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="left">
+      <div class="eyebrow">CONTACT US</div>
+      <h2>AI 기술 도입, <br>오늘의 사이버 보안 대응이 <br>내일의 경쟁력이 됩니다.</h2>
+      <p class="lead">도입 문의를 남겨주시면 담당자가 내용을 확인한 후 1~2일 이내에 답변드리겠습니다.</p>
+      <div class="mark" aria-hidden="true">AI-DRIVEN SECURITY <br>INTELLIGENCE PLATFORM</div>
+    </div>
+    <form class="form" onsubmit="event.preventDefault()">
+      <div class="fields">
+        <div class="field"><span class="lbl">기업/기관명 <span class="req">*</span></span>
+          <div class="row2"><input class="in" placeholder="기업/기관명을 입력해 주세요" required><input class="in" placeholder="소속을 입력해주세요."></div></div>
+        <div class="field"><span class="lbl">작성자 <span class="req">*</span></span>
+          <div class="row2"><input class="in" placeholder="이름을 입력해 주세요." required><input class="in" placeholder="직급"></div></div>
+        <div class="field"><label for="f-tel">연락처 <span class="req">*</span></label><input class="in" id="f-tel" type="tel" placeholder="연락처를 입력해 주세요." required></div>
+        <div class="field"><label for="f-mail">업무 이메일 <span class="req">*</span></label><input class="in" id="f-mail" type="email" placeholder="이메일을 입력해 주세요." required></div>
+        <div class="field"><label for="f-budget">예산범위 <span class="req">*</span></label>
+          <select class="in" id="f-budget" required><option value="미정" selected>미정</option></select></div>
+        <div class="field"><label for="f-title">제목 <span class="req">*</span></label><input class="in" id="f-title" placeholder="선택" required></div>
+        <div class="field"><label for="f-body">내용 <span class="req">*</span></label><textarea class="in" id="f-body" placeholder="내용입력" required></textarea></div>
+        <div class="field"><span class="lbl">선호 답변 <span class="req">*</span></span>
+          <div class="row2"><select class="in filled"><option selected>이메일</option><option>전화</option></select><input class="in" placeholder="-"></div></div>
+      </div>
+      <div class="consent">
+        <div class="lbl" style="display:flex;gap:6px;align-items:center;font-size:18px;letter-spacing:-.36px;line-height:1.3">개인정보 수집·이용 동의 <span class="req">*</span></div>
+        <p class="note">* 동의를 거부할 수 있으나, 필수 항목에 동의하지 않으면 본 양식을 통한 문의 접수 및 답변이 제한됩니다.</p>
+        <a href="#">개인정보처리방침 전문</a>
+        <div class="ptable">
+          <div class="c1"><div class="th">수집 및 이용목적</div><div class="td">고객문의 접수, <br>문의 내용 확인, <br>상담 및 답변 제공</div></div>
+          <div class="c2"><div class="th">수집 정보</div><div class="td">기업·기관명, 이름, 전화번호, 업무 이메일, <br>예산 범위, 문의 제목 및 내용, <br>선호 답변 방식</div></div>
+          <div class="c3"><div class="th">보유 기간</div><div class="td">수집일로부터 1년</div></div>
+        </div>
+        <label class="check"><input type="checkbox" required>개인정보 수집·이용에 동의합니다.</label>
+      </div>
+      <button class="submit" type="submit">도입 문의</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="cta">
+  <img src="images/logo-banner.png" alt="SmartX">
+  <div class="t">
+    <strong>담당자님, 다음 점검을 기다리기엔 늦을 수 있습니다.</strong>
+    <span>지금 무엇부터 조치해야 할지, SmartX가 검증 결과로 보여드리겠습니다.</span>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="top"><img src="images/logo-footer-purple.png" alt="SmartX"></div>
+    <div class="info">
+      <div>
+        <b>회사소개</b>
+        <span>부산광역시 해운대구 센텀중앙로 97 센텀스카이비즈 A동 701호, 702호, 703호, 709호</span>
+        <span class="tel"><span>Tel. 051-518-2143</span><span>FAX. 051-793-0677</span></span>
+      </div>
+      <small>SmartM2M. Co., Ltd. © All Rights Reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="맨 위로">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<!-- ============ DEMO VIDEO POPUP ============ -->
+<div class="dm-backdrop" id="demo-video" role="dialog" aria-modal="true" aria-labelledby="dm-title" aria-hidden="true">
+  <div class="dm-box">
+    <div class="dm-head">
+      <h2 id="dm-title">SmartX 데모 영상</h2>
+      <button class="dm-close" type="button" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <!-- 영상이 준비되면 data-src에 경로를 넣으세요. 예: data-src="images/smartx-demo.mp4" -->
+    <div class="dm-player" data-src="">
+      <div class="dm-thumb"></div>
+      <button class="dm-play" type="button" aria-label="영상 재생"><img src="images/icon-play.png" alt=""></button>
+      <p class="dm-note">데모 영상 준비 중입니다</p>
+    </div>
+  </div>
+</div>
+
+<script src="i18n-en.js"></script>
+<script>
+// Respect reduced-motion: keep the hero video on its first frame
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.querySelector('.bgvideo');v.removeAttribute('autoplay');v.pause();}
+
+// Q cards appear one by one when the row scrolls into view
+(function(){
+  const row=document.querySelector('.qcards');
+  if(!row||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  row.querySelectorAll('.qcard').forEach((c,i)=>c.style.setProperty('--i',i));
+  document.documentElement.classList.add('js-reveal');
+  const io=new IntersectionObserver(en=>{ if(en.some(e=>e.isIntersecting)){ row.classList.add('is-shown'); io.disconnect(); } },{threshold:.25});
+  io.observe(row);
+})();
+
+// Stat numbers count up once when the cards scroll into view
+(function(){
+  const els=[...document.querySelectorAll('[data-count]')];
+  if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const fmt=(v,dec)=>v.toFixed(dec);
+  els.forEach(el=>{ const t=el.dataset.count; el.textContent=fmt(0,(t.split('.')[1]||'').length); });
+  const run=el=>{
+    const t=el.dataset.count, end=parseFloat(t), dec=(t.split('.')[1]||'').length;
+    // measure the final value now (fonts are in by the time the cards are on screen) and keep at least that width
+    el.textContent=t; el.style.minWidth=el.getBoundingClientRect().width+'px'; el.textContent=fmt(0,dec);
+    const dur=2200, t0=performance.now()+150; // short pause, then a gentle start
+    const step=now=>{
+      const p=Math.min(1,Math.max(0,(now-t0)/dur)), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; // ease-in-out
+      el.textContent=fmt(end*e,dec);
+      if(p<1) requestAnimationFrame(step); else { el.textContent=el.dataset.count; el.style.minWidth=''; el.dataset.done='1'; }
+    };
+    requestAnimationFrame(step);
+  };
+  const io=new IntersectionObserver(en=>{
+    if(!en.some(e=>e.isIntersecting)) return;
+    io.disconnect();
+    const go=()=>els.forEach(run);
+    document.fonts&&document.fonts.ready ? document.fonts.ready.then(go) : go();
+  },{threshold:.4});
+  io.observe(document.querySelector('.stats'));
+})();
+
+// Scale fixed-size illustrations to the available width (never above 1x)
+(function(){
+  const fits=[...document.querySelectorAll('.fit')];
+  const phone=matchMedia('(max-width:768px)');
+  function layout(){
+    fits.forEach(f=>{
+      // on phones a diagram can show just a cropped area (data-m = x,y,width,height) so it is centred and larger
+      const crop=phone.matches&&f.dataset.m ? f.dataset.m.split(',').map(Number) : [0,0,+f.dataset.w,+f.dataset.h];
+      const [x,y,w,h]=crop, s=Math.min(1, f.clientWidth / w);
+      const inner=f.querySelector('.fit-inner');
+      inner.style.transform=`scale(${s}) translate(${-x}px,${-y}px)`;
+      f.style.height=(h*s)+'px';
+      f.style.overflow=(x||y)?'hidden':'';
+    });
+  }
+  phone.addEventListener&&phone.addEventListener('change',layout);
+  addEventListener('resize',layout); layout();
+})();
+
+// Accordions (key functions + FAQ): one open at a time
+document.querySelectorAll('[data-accordion]').forEach(list=>{
+  list.addEventListener('click',e=>{
+    const btn=e.target.closest('.acc-head,.faq-q'); if(!btn) return;
+    const item=btn.parentElement, wasOpen=item.classList.contains('open');
+    if(list.hasAttribute('data-multi')){ item.classList.toggle('open',!wasOpen); btn.setAttribute('aria-expanded',String(!wasOpen)); return; }  // FAQ: each answer opens/closes on its own
+    list.querySelectorAll(':scope > .open').forEach(i=>{i.classList.remove('open');i.firstElementChild.setAttribute('aria-expanded','false');});
+    if(!wasOpen){item.classList.add('open');btn.setAttribute('aria-expanded','true');}
+  });
+});
+
+// Key-function screen follows the open accordion item
+(function(){
+  const acc=document.querySelector('.accordion'), cards=[...document.querySelectorAll('.evidence .ev-card')];
+  if(!acc||!cards.length) return;
+  const items=[...acc.querySelectorAll(':scope > .acc-item')];
+  const show=i=>cards.forEach(c=>{const on=+c.dataset.panel===i; c.classList.toggle('on',on); c.setAttribute('aria-hidden',on?'false':'true');});
+  acc.addEventListener('click',()=>{ const i=items.findIndex(it=>it.classList.contains('open')); if(i>=0) show(i); });
+})();
+
+// Agent flow: a light pulse travels each line in order, top to bottom, on a 5.6s loop
+(function(){
+  const svg=document.querySelector('.fl-svg');
+  if(!svg||!svg.animate||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const PULSE=28, CYCLE=5600;
+  // start/end in ms: user first, compliance DB 1s later, threat DB next; agents start once every input has reached the orchestrator
+  const T={'fl-a':[0,700],'fl-b':[700,1500],'fl-db1':[1000,1700],'fl-db2':[1500,2200],'fl-c':[2200,3300],'fl-d':[3300,4400]};
+  const stages=Object.fromEntries(Object.entries(T).map(([k,[a,b]])=>[k,[a/CYCLE,b/CYCLE]]));
+  const anims=[...svg.querySelectorAll('path')].map(p=>{
+    const [a,b]=stages[p.getAttribute('class')], L=p.getTotalLength();
+    p.style.strokeDasharray=PULSE+' '+(L+PULSE);
+    const kf=[];
+    if(a>0){ kf.push({offset:0,opacity:0,strokeDashoffset:PULSE}); kf.push({offset:a-.0005,opacity:0,strokeDashoffset:PULSE}); }  // stay hidden until its start
+    kf.push({offset:a,opacity:1,strokeDashoffset:PULSE});
+    kf.push({offset:b,opacity:1,strokeDashoffset:-L,easing:'step-end'});
+    kf.push({offset:Math.min(1,b+.001),opacity:0,strokeDashoffset:-L});
+    if(b+.001<1) kf.push({offset:1,opacity:0,strokeDashoffset:-L});
+    const an=p.animate(kf,{duration:CYCLE,iterations:Infinity,easing:'linear'}); an.pause(); return an;
+  });
+  new IntersectionObserver(en=>en.forEach(e=>anims.forEach(an=>e.isIntersecting?an.play():an.pause())),{threshold:.2}).observe(svg.closest('.fit'));
+})();
+
+// Demo video popup
+(function(){
+  const box=document.getElementById('demo-video'); if(!box) return;
+  const player=box.querySelector('.dm-player'), close=box.querySelector('.dm-close'), play=box.querySelector('.dm-play');
+  let last=null;
+  const startVideo=()=>{
+    const src=player.dataset.src; if(!src) return;            // no video yet: keep the thumbnail
+    let v=player.querySelector('video');
+    if(!v){ v=document.createElement('video'); v.src=src; v.controls=true; v.playsInline=true; player.appendChild(v); }
+    player.querySelector('.dm-thumb').hidden=true; play.hidden=true; player.querySelector('.dm-note').hidden=true;
+    v.play().catch(()=>{});
+  };
+  const open=e=>{ e&&e.preventDefault(); last=document.activeElement; box.classList.add('dm-open'); box.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; close.focus(); startVideo(); };
+  const shut=()=>{ box.classList.remove('dm-open'); box.setAttribute('aria-hidden','true'); document.body.style.overflow=''; const v=player.querySelector('video'); if(v) v.pause(); if(last) last.focus(); };
+  document.querySelectorAll('[data-open-demo]').forEach(b=>b.addEventListener('click',open));
+  close.addEventListener('click',shut);
+  play.addEventListener('click',startVideo);
+  box.addEventListener('click',e=>{ if(e.target===box) shut(); });
+  document.addEventListener('keydown',e=>{
+    if(!box.classList.contains('dm-open')) return;
+    if(e.key==='Escape') shut();
+    if(e.key==='Tab'){ const f=[...box.querySelectorAll('button:not([hidden]),video')]; const i=f.indexOf(document.activeElement); if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()} else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()} }
+  });
+})();
+
+// KR / EN switch: swaps text, placeholders, labels and stat figures; remembers the choice
+(function(){
+  const EN=window.SMARTX_EN||{}, ATTRS=['placeholder','aria-label','alt'];
+  const textOrig=new Map(), attrOrig=new Map(), koTitle=document.title;
+  // collect every translatable text node and attribute once, with its Korean original
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const key=v=>v.replace(/\s+/g,' ').trim();
+  for(let n;(n=w.nextNode());){ const t=key(n.nodeValue); if(t&&EN[t]!==undefined&&!n.parentElement.closest('script,style')) textOrig.set(n,n.nodeValue); }
+  document.querySelectorAll(ATTRS.map(a=>'['+a+']').join(',')).forEach(el=>ATTRS.forEach(a=>{const v=el.getAttribute(a); if(v&&EN[v]!==undefined) attrOrig.set(el.tagName+a+v,[el,a,v]);}));
+  const apply=lang=>{
+    const en=lang==='en';
+    textOrig.forEach((orig,n)=>{ if(!en){ n.nodeValue=orig; return; } const t=key(orig), lead=orig.match(/^\s*/)[0], tail=orig.match(/\s*$/)[0]; n.nodeValue=lead+EN[t]+tail; });
+    attrOrig.forEach(([el,a,v])=>el.setAttribute(a,en?EN[v]:v));
+    document.title=en?(EN[koTitle]||koTitle):koTitle;
+    document.documentElement.lang=en?'en':'ko';
+    document.querySelectorAll('[data-count]').forEach(el=>{ el.dataset.count=el.dataset['count'+(en?'En':'Ko')]; if(el.dataset.done) el.textContent=el.dataset.count; });
+    document.querySelectorAll('.lang [data-lang]').forEach(a=>{ const on=a.dataset.lang===lang; a.classList.toggle('on',on); a.setAttribute('aria-pressed',on); });
+    try{ localStorage.setItem('smartx-lang',lang); }catch(e){}
+  };
+  document.querySelectorAll('.lang [data-lang]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); apply(a.dataset.lang); }));
+  let saved=null; try{ saved=localStorage.getItem('smartx-lang'); }catch(e){}
+  if(saved==='en') apply('en');
+})();
+
+// Back to top: shows after scrolling down, scrolls smoothly to the top
+(function(){
+  const btn=document.querySelector('.to-top'); if(!btn) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  let ticking=false;
+  const update=()=>{ btn.classList.toggle('show', window.scrollY>600); ticking=false; };
+  addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+  update();
+  btn.addEventListener('click',()=>{
+    window.scrollTo({top:0,behavior:still.matches?'auto':'smooth'});
+    const logo=document.querySelector('.header .left > a'); if(logo) logo.focus({preventScroll:true});  // keep keyboard focus at the top
+  });
+})();
+
+// Mobile menu
+(function(){
+  const btn=document.querySelector('.menu-btn'), nav=document.getElementById('m-nav'); if(!btn||!nav) return;
+  const set=open=>{ nav.classList.toggle('open',open); btn.setAttribute('aria-expanded',String(open)); };
+  btn.addEventListener('click',()=>set(!nav.classList.contains('open')));
+  nav.addEventListener('click',e=>{ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') set(false); });
+  document.addEventListener('click',e=>{ if(nav.classList.contains('open')&&!e.target.closest('.m-nav,.menu-btn')) set(false); });
+})();
+
+// Select placeholder colour
+document.querySelectorAll('select.in').forEach(s=>{
+  const upd=()=>s.classList.toggle('filled', !!s.value); s.addEventListener('change',upd); upd();
+});
+</script>
+</body>
+</html>
